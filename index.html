@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAC Certificate Generator | Group Tech Solutions UK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.0/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Roboto',sans-serif;background:#f0f2f5;color:#333}
+        .navbar{background:linear-gradient(135deg,#1a1a2e,#16213e);padding:0 15px;height:60px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 15px rgba(0,0,0,.3);position:sticky;top:0;z-index:1000}
+        .navbar .logo{display:flex;align-items:center;gap:10px}
+        .navbar .logo-icon{width:40px;height:32px;background:#fff;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:3px}
+        .navbar .logo-icon img{max-width:100%;max-height:100%;object-fit:contain}
+        .navbar .logo-text{color:#fff;font-size:15px;font-weight:600}
+        .navbar .logo-text span{color:#e63946}
+        .nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+        .autosave-indicator{color:#28a745;font-size:11px;display:flex;align-items:center;gap:4px;opacity:0;transition:opacity .3s}
+        .autosave-indicator.show{opacity:1}
+        .nav-btn{padding:7px 14px;border:none;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .3s;white-space:nowrap}
+        .btn-preview{background:#0f3460;color:#fff}
+        .btn-generate{background:linear-gradient(135deg,#e63946,#c1121f);color:#fff}
+        .btn-generate-img{background:linear-gradient(135deg,#6c63ff,#4834d4);color:#fff}
+        .btn-reset{background:#6c757d;color:#fff}
+        .cert-type-selector{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);padding:5px 12px;border-radius:8px;margin-right:5px}
+        .cert-type-selector label{color:#b8bcc8;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+        .cert-type-selector select{background:#1a1a2e;color:#e63946;border:1.5px solid #e63946;border-radius:6px;padding:5px 28px 5px 10px;font-size:13px;font-weight:700;font-family:'Roboto',sans-serif;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e63946'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;background-size:18px}
+        .main-container{display:flex;min-height:calc(100vh - 60px)}
+        .sidebar{width:260px;background:#1a1a2e;padding:15px 0;overflow-y:auto;height:calc(100vh - 60px);position:sticky;top:60px;flex-shrink:0}
+        .sidebar-section-title{color:#8a8fa8;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;padding:8px 20px}
+        .sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 20px;color:#b8bcc8;cursor:pointer;transition:all .3s;font-size:13px;border-left:3px solid transparent}
+        .sidebar-item:hover,.sidebar-item.active{background:rgba(230,57,70,.15);color:#e63946;border-left-color:#e63946}
+        .sidebar-item .step-num{background:#e63946;color:#fff;font-size:9px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+        .sidebar-item:not(.active) .step-num{background:#3a3a52;color:#8a8fa8}
+        .sidebar-item.completed .step-num{background:#28a745;color:#fff}
+        .sidebar-item.completed .step-num::after{content:"✓"}
+        .sidebar-item.completed .step-num span{display:none}
+        .form-area{flex:1;padding:25px;overflow-y:auto;min-width:0}
+        .form-header{margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+        .form-header h2{font-size:20px;color:#1a1a2e;margin-bottom:3px}
+        .form-header p{color:#6c757d;font-size:13px}
+        .step-indicator{background:#1a1a2e;color:#fff;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+        .form-section{display:none;animation:fadeIn .3s ease}
+        .form-section.active{display:block}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .form-card{background:#fff;border-radius:10px;padding:20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.08);border:1px solid #e9ecef}
+        .form-card-title{font-size:15px;font-weight:600;color:#1a1a2e;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid #e63946;display:flex;align-items:center;gap:8px}
+        .form-card-title i{color:#e63946}
+        .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+        .form-grid.single{grid-template-columns:1fr}
+        .form-group{display:flex;flex-direction:column}
+        .form-group.full-width{grid-column:1/-1}
+        .form-group label{font-size:12px;font-weight:500;color:#495057;margin-bottom:5px;display:flex;align-items:center;gap:4px}
+        .form-group label .required{color:#e63946}
+        .form-group label .auto{color:#28a745;font-weight:600;font-size:10px;font-style:italic}
+        .form-group input,.form-group select,.form-group textarea{padding:9px 12px;border:1.5px solid #dee2e6;border-radius:7px;font-size:13px;font-family:'Roboto',sans-serif;color:#333;transition:all .3s;background:#f8f9fa}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#e63946;box-shadow:0 0 0 3px rgba(230,57,70,.1);background:#fff}
+        .form-group input[readonly]{background:#e8f5e9!important;cursor:not-allowed;color:#1a1a2e;font-weight:700}
+        .form-group input.manual-cert{background:#fff3cd!important;cursor:text;color:#1a1a2e;font-weight:700}
+        .form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:18px;padding-right:30px;cursor:pointer}
+        .form-group textarea{resize:vertical;min-height:70px}
+        .cert-number-tools{display:flex;gap:8px;margin-top:6px;align-items:center}
+        .cert-number-tools select{flex:1;padding:7px 10px;border:1.5px solid #dee2e6;border-radius:7px;font-size:12px;background:#f8f9fa}
+        .btn-mini{border:none;border-radius:7px;background:#0f3460;color:#fff;padding:8px 12px;cursor:pointer;font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px;white-space:nowrap}
+        .cert-num-info{background:#e8f5e9;border-left:4px solid #28a745;padding:6px 10px;border-radius:5px;margin-top:6px;font-size:10px;color:#1b5e20;display:flex;align-items:center;gap:5px}
+        .cert-num-info.manual-info{background:#fff3cd;border-left-color:#ffc107;color:#856404}
+        .declaration-box{background:#fff8e1;border-left:4px solid #f59e0b;padding:12px 15px;border-radius:5px;margin-bottom:18px;font-size:12px;line-height:1.6;color:#5c3d00;font-style:italic}
+        .declaration-box strong{color:#1a1a2e;font-style:normal}
+        .auto-count-banner{background:#e8f5e9;border-left:4px solid #28a745;padding:8px 12px;border-radius:5px;margin-bottom:12px;font-size:11px;color:#1b5e20;display:flex;align-items:center;gap:6px}
+        .recommend-box{background:#e3f2fd;border-left:4px solid #2196f3;padding:12px 15px;border-radius:5px;margin-bottom:18px;font-size:12px;line-height:1.6;color:#0d47a1}
+        .property-usage-card{background:#fff;border:1.5px solid #e9ecef;border-radius:10px;padding:15px;margin-top:10px}
+        .property-usage-title{font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+        .property-usage-title i{color:#e63946}
+        .property-usage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+        .property-usage-item{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#f8f9fa;border:1.5px solid #dee2e6;border-radius:6px;cursor:pointer;transition:all .3s;font-size:13px;min-height:42px;-webkit-user-select:none;user-select:none}
+        .property-usage-item:hover{border-color:#e63946;background:#fff5f5}
+        .property-usage-item input[type=checkbox]{width:18px;height:18px;cursor:pointer;flex-shrink:0;accent-color:#e63946}
+        .property-usage-item.checked{background:#fff5f5;border-color:#e63946;color:#c1121f;font-weight:600}
+        .property-usage-item i{color:#e63946;font-size:13px}
+        .combo-container{position:relative}
+        .combo-container input{width:100%;padding-right:30px}
+        .combo-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:#666;cursor:pointer;padding:4px;font-size:13px}
+        .combo-dropdown{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid #dee2e6;border-radius:0 0 7px 7px;max-height:180px;overflow-y:auto;z-index:100;display:none;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+        .combo-dropdown.show{display:block}
+        .combo-option{padding:9px 12px;cursor:pointer;font-size:13px}
+        .combo-option:hover{background:#f0f2f5;color:#e63946}
+        .dynamic-table{width:100%;border-collapse:collapse}
+        .dynamic-table th{background:#e63946;color:#fff;padding:10px 12px;text-align:left;font-size:12px;font-weight:500}
+        .dynamic-table td{padding:6px 8px;border-bottom:1px solid #eee}
+        .dynamic-table td input,.dynamic-table td select{width:100%;padding:7px 8px;border:1.5px solid #dee2e6;border-radius:5px;font-size:12px;background:#f8f9fa}
+        .btn-add-row{margin-top:10px;padding:7px 15px;background:#0f3460;color:#fff;border:none;border-radius:5px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px}
+        .btn-remove-row{padding:5px 8px;background:#dc3545;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:11px}
+        .td-combo{position:relative}
+        .td-combo input{width:100%;padding:6px 24px 6px 7px;border:1.5px solid #dee2e6;border-radius:5px;font-size:12px;background:#f8f9fa}
+        .td-combo-btn{position:absolute;right:3px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#666;font-size:11px;padding:2px}
+        .td-combo-drop{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid #dee2e6;border-radius:0 0 5px 5px;max-height:150px;overflow-y:auto;z-index:200;display:none;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+        .td-combo-drop.show{display:block}
+        .td-combo-drop div{padding:7px 9px;cursor:pointer;font-size:12px}
+        .td-combo-drop div:hover{background:#f0f2f5;color:#e63946}
+        .signature-inline-area{border:2px dashed #dee2e6;border-radius:7px;padding:10px;text-align:center;transition:all .3s;cursor:pointer;background:#fafafa;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+        .signature-inline-area:hover{border-color:#e63946;background:#fff5f5}
+        .signature-inline-area.has-image{border-style:solid;padding:6px;background:#fff}
+        .signature-inline-area i{font-size:20px;color:#adb5bd}
+        .signature-inline-area p{color:#6c757d;font-size:11px;margin:0}
+        .signature-preview-small{max-width:100%;max-height:60px;object-fit:contain;border-radius:3px}
+        .signature-actions{display:flex;gap:5px;margin-top:5px}
+        .btn-sig{padding:3px 8px;border:none;border-radius:3px;font-size:10px;cursor:pointer;display:flex;align-items:center;gap:3px}
+        .btn-sig-change{background:#0f3460;color:#fff}
+        .btn-sig-remove{background:#dc3545;color:#fff}
+        .hidden-file{display:none}
+        .signature-upload-area{border:2px dashed #dee2e6;border-radius:8px;padding:15px;text-align:center;transition:all .3s;cursor:pointer;background:#fafafa;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+        .signature-upload-area:hover{border-color:#e63946;background:#fff5f5}
+        .signature-upload-area.has-image{border-style:solid;padding:8px;background:#fff}
+        .signature-upload-area i{font-size:28px;color:#adb5bd}
+        .signature-upload-area p{color:#6c757d;font-size:12px;margin:0}
+        .signature-preview{max-width:100%;max-height:120px;object-fit:contain;border-radius:4px}
+        .form-navigation{display:flex;justify-content:space-between;align-items:center;margin-top:25px;padding-top:18px;border-top:2px solid #e9ecef;gap:10px;flex-wrap:wrap}
+        .nav-prev,.nav-next,.nav-finish{padding:10px 20px;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .3s}
+        .nav-prev{background:#fff;color:#1a1a2e;border:2px solid #1a1a2e}
+        .nav-prev:disabled{opacity:.4;cursor:not-allowed}
+        .nav-next{background:linear-gradient(135deg,#e63946,#c1121f);color:#fff;margin-left:auto}
+        .nav-finish{background:linear-gradient(135deg,#28a745,#218838);color:#fff;margin-left:auto}
+        .progress-info{font-size:12px;color:#6c757d;font-weight:500}
+        .preview-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:2000;overflow-y:auto;padding:15px}
+        .preview-overlay.show{display:flex;justify-content:center}
+        .preview-container{background:#fff;max-width:800px;width:100%;margin:auto;border-radius:8px;overflow:hidden}
+        .preview-toolbar{position:sticky;top:0;background:#1a1a2e;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;z-index:10;flex-wrap:wrap;gap:8px}
+        .preview-toolbar-title{color:#fff;font-size:14px;font-weight:500}
+        .preview-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+        /* CERTIFICATE */
+        .certificate{background:#fff;font-family:Helvetica,Arial,sans-serif;color:#333;font-size:11px;line-height:1.5;padding:25px 30px}
+        .cert-header-top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #e63946;padding-bottom:10px;margin-bottom:14px;gap:10px}
+        .cert-logo-block{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+        .cert-company-logo{width:220px;height:60px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .cert-company-logo img{max-width:100%;max-height:100%;object-fit:contain}
+        .cert-doc-id-block{text-align:right;flex-shrink:0}
+        .cert-doc-id{font-size:14px;font-weight:700;color:#1a1a2e;letter-spacing:1px}
+        .cert-doc-id-label{font-size:8px;color:#666;text-transform:uppercase;letter-spacing:1px}
+        .cert-doc-cert-num{font-size:12px;font-weight:700;color:#e63946;margin-top:2px}
+        .cert-title-block{text-align:center;margin:12px 0 16px;padding:10px;background:linear-gradient(135deg,#f8f9fa,#fff);border-radius:5px}
+        .cert-title-block h1{font-size:16px;font-weight:700;color:#1a1a2e;line-height:1.3;margin-bottom:4px}
+        .cert-title-block .subtitle{font-size:10px;color:#e63946;font-weight:600}
+        .cert-section{margin-bottom:12px;page-break-inside:avoid}
+        .cert-section-header{background:#e63946;color:#fff;padding:6px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;border-radius:3px 3px 0 0}
+        .cert-table{width:100%;border-collapse:collapse;border:1px solid #dee2e6}
+        .cert-table td{padding:6px 10px;border-bottom:1px solid #eee;font-size:10px}
+        .cert-table tr:last-child td{border-bottom:none}
+        .cert-table tr:nth-child(even){background:#fafafa}
+        .cert-table .label-cell{font-weight:600;color:#495057;width:40%;background:#f8f9fa}
+        .cert-table .value-cell{color:#333}
+        .cert-table th{background:#f8f9fa;color:#1a1a2e;padding:6px 10px;text-align:left;font-size:10px;font-weight:700;border-bottom:2px solid #e63946}
+        .cert-declaration-text{background:#fffbf0;border:1px solid #f59e0b;padding:8px 12px;font-size:9.5px;line-height:1.6;font-style:italic;color:#5c3d00;border-bottom:none}
+        .cert-recommend-text{background:#f0f8ff;border:1px solid #2196f3;padding:8px 12px;font-size:9.5px;line-height:1.6;color:#0d47a1;border-bottom:none}
+        .observation-box{border:1px solid #dee2e6;border-left:4px solid #e63946;padding:10px;border-radius:3px;margin:6px 0;font-size:10px;line-height:1.6;white-space:pre-wrap;background:#fafafa}
+        .status-pass{color:#28a745!important;font-weight:700!important}
+        .status-fail{color:#dc3545!important;font-weight:700!important}
+        .status-na{color:#6c757d}
+        .cert-footer{margin-top:20px;padding-top:10px;border-top:1px solid #dee2e6;text-align:center;font-size:8px;color:#999}
+        .cert-usage-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+        .cert-usage-tag{display:inline-block;padding:3px 9px;background:#e63946;color:#fff;font-size:9px;font-weight:600;border-radius:3px;text-transform:uppercase;letter-spacing:.5px}
+        .cert-two-col{display:flex;gap:0;border:1px solid #dee2e6}
+        .cert-two-col-panel{flex:1;padding:10px 12px;font-size:10px;line-height:1.8}
+        .cert-two-col-panel:first-child{border-right:1px solid #dee2e6;background:#f8f9fa}
+        .cert-two-col-panel:last-child{background:#fff}
+        .cert-two-col-panel .panel-title{font-weight:700;color:#e63946;font-size:10px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid #eee}
+        .cert-two-col-panel .row{display:flex;gap:6px;align-items:flex-start;margin-bottom:2px}
+        .cert-two-col-panel .row .lbl{min-width:80px;color:#666;font-weight:500;flex-shrink:0;font-size:9.5px}
+        .cert-two-col-panel .row .val{font-weight:700;font-size:9.5px;word-break:break-word}
+        .cert-sig-block{margin-top:8px;padding:5px;border:1px dashed #ccc;border-radius:3px;min-height:40px;display:flex;flex-direction:column;justify-content:center}
+        .cert-sig-block img{max-height:32px;max-width:120px;object-fit:contain}
+        .cert-sig-block .no-sig{font-size:9px;color:#aaa;font-style:italic}
+        .toast{position:fixed;bottom:20px;right:20px;background:#1a1a2e;color:#fff;padding:12px 20px;border-radius:7px;font-size:13px;box-shadow:0 5px 20px rgba(0,0,0,.3);transform:translateY(100px);opacity:0;transition:all .3s;z-index:5000;display:flex;align-items:center;gap:8px}
+        .toast.show{transform:translateY(0);opacity:1}
+        .toast.success{border-left:4px solid #28a745}
+        .toast.error{border-left:4px solid #dc3545}
+        .toast.info{border-left:4px solid #0f3460}
+        .generating-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:99999;justify-content:center;align-items:center;padding:20px}
+        .generating-overlay.show{display:flex}
+        .generating-box{background:#fff;border-radius:12px;padding:25px 30px;text-align:center;max-width:280px}
+        .generating-box i{font-size:40px;color:#e63946;margin-bottom:10px}
+        .generating-box p{font-size:14px;color:#333;font-weight:500}
+        .spinner{animation:spin 1s linear infinite}
+        @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+        @media(max-width:768px){
+            .navbar{padding:8px 10px;height:auto;min-height:55px;flex-wrap:wrap;gap:5px}
+            .nav-actions{gap:5px;justify-content:flex-end;flex:1}
+            .nav-btn{padding:6px 10px;font-size:11px}
+            .nav-btn span{display:none}
+            .cert-type-selector label{display:none}
+            .main-container{flex-direction:column}
+            .sidebar{width:100%;height:auto;position:relative;top:0;padding:10px 0;display:flex;overflow-x:auto;flex-wrap:nowrap}
+            .sidebar-section-title{display:none}
+            .sidebar-item{padding:8px 12px;font-size:11px;white-space:nowrap;border-left:none;border-bottom:3px solid transparent;min-width:fit-content}
+            .sidebar-item:hover,.sidebar-item.active{border-left:none;border-bottom-color:#e63946}
+            .form-area{padding:15px 10px}
+            .form-grid{grid-template-columns:1fr;gap:12px}
+            .form-group input,.form-group select,.form-group textarea{font-size:16px;padding:10px 12px}
+            .certificate{padding:15px 12px;font-size:10px}
+            .cert-two-col{flex-direction:column}
+            .cert-two-col-panel:first-child{border-right:none;border-bottom:1px solid #dee2e6}
+            .preview-overlay{padding:8px}
+            .property-usage-grid{grid-template-columns:1fr}
+        }
+        @media(max-width:400px){
+            .navbar .logo-text{display:none}
+            .sidebar-item{padding:6px 8px;font-size:10px}
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <div class="logo-icon" id="navLogo">
+            <span style="font-size:8px;font-weight:700;color:#1a1a2e;text-align:center;line-height:1.1">GROUP<br>TECH</span>
+        </div>
+        <div class="logo-text">Group Tech <span>Solutions</span></div>
+    </div>
+    <div class="nav-actions">
+        <div class="cert-type-selector">
+            <label>Type:</label>
+            <select id="certType" onchange="onCertTypeChange()">
+                <option value="domestic">Domestic</option>
+                <option value="commercial">Commercial</option>
+            </select>
+        </div>
+        <div class="autosave-indicator" id="autosaveIndicator"><i class="fas fa-check-circle"></i> Saved</div>
+        <button class="nav-btn btn-reset" onclick="resetForm()"><i class="fas fa-undo"></i> <span>Reset</span></button>
+        <button class="nav-btn btn-preview" onclick="showPreview()"><i class="fas fa-eye"></i> <span>Preview</span></button>
+        <button class="nav-btn btn-generate" onclick="generatePDFText()"><i class="fas fa-file-pdf"></i> <span>PDF Text</span></button>
+        <button class="nav-btn btn-generate-img" onclick="generatePDFProtected()"><i class="fas fa-file-image"></i> <span>PDF Protected</span></button>
+    </div>
+</nav>
+
+<div class="main-container">
+    <aside class="sidebar">
+        <div class="sidebar-section-title">Sections</div>
+        <div class="sidebar-item active" data-index="0"><span class="step-num"><span>1</span></span> Property</div>
+        <div class="sidebar-item" data-index="1"><span class="step-num"><span>2</span></span> Inspector</div>
+        <div class="sidebar-item" data-index="2"><span class="step-num"><span>3</span></span> Contractor</div>
+        <div class="sidebar-item" data-index="3"><span class="step-num"><span>4</span></span> System</div>
+        <div class="sidebar-item" data-index="4"><span class="step-num"><span>5</span></span> Devices</div>
+        <div class="sidebar-item" data-index="5"><span class="step-num"><span>6</span></span> Status</div>
+        <div class="sidebar-item" data-index="6"><span class="step-num"><span>7</span></span> Tests</div>
+        <div class="sidebar-item" data-index="7"><span class="step-num"><span>8</span></span> Maintenance</div>
+        <div class="sidebar-item" data-index="8"><span class="step-num"><span>9</span></span> Compliance</div>
+        <div class="sidebar-item" data-index="9"><span class="step-num"><span>10</span></span> Observations</div>
+        <div class="sidebar-item" data-index="10"><span class="step-num"><span>11</span></span> Logo</div>
+    </aside>
+
+    <main class="form-area">
+
+        <!-- 1. PROPERTY -->
+        <div class="form-section active" id="sec-0">
+            <div class="form-header">
+                <div><h2><i class="fas fa-building" style="color:#e63946"></i> Property</h2><p>Client &amp; property details</p></div>
+                <div class="step-indicator">1 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-map-marker-alt"></i> Client &amp; Installation</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Client Name <span class="required">*</span></label><input type="text" id="clientName"></div>
+                    <div class="form-group"><label>Property Type</label>
+                        <div class="combo-container">
+                            <input type="text" id="propertyType">
+                            <button class="combo-toggle" onclick="toggleCombo(this)"><i class="fas fa-chevron-down"></i></button>
+                            <div class="combo-dropdown">
+                                <div class="combo-option" onclick="selectCombo(this,'propertyType')">Detached House</div>
+                                <div class="combo-option" onclick="selectCombo(this,'propertyType')">Semi-Detached</div>
+                                <div class="combo-option" onclick="selectCombo(this,'propertyType')">Terraced House</div>
+                                <div class="combo-option" onclick="selectCombo(this,'propertyType')">Flat/Apartment</div>
+                                <div class="combo-option" onclick="selectCombo(this,'propertyType')">Bungalow</div>
+                                <div class="combo-option" onclick="selectCombo(this,'propertyType')">Office Building</div>
+                                <div class="combo-option" onclick="selectCombo(this,'propertyType')">Retail Unit</div>
+                                <div class="combo-option" onclick="selectCombo(this,'propertyType')">Warehouse</div>
+                                <div class="combo-option" onclick="selectCombo(this,'propertyType')">Communal Area</div>
+                                <div class="combo-option" onclick="selectCombo(this,'propertyType')">Other</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group full-width"><label>Address <span class="required">*</span></label><textarea id="installAddress" rows="2"></textarea></div>
+                    <div class="form-group"><label>Postcode <span class="required">*</span></label><input type="text" id="postcode" oninput="onPostcodeInput()"></div>
+                    <div class="form-group"><label>UPRN</label><input type="text" id="uprn"></div>
+                </div>
+                <div class="property-usage-card">
+                    <div class="property-usage-title"><i class="fas fa-check-square"></i> Property Usage</div>
+                    <div class="property-usage-grid">
+                        <label class="property-usage-item"><input type="checkbox" data-usage="hmo" value="HMO" onchange="onUsageChange(this)"><i class="fas fa-users"></i> HMO</label>
+                        <label class="property-usage-item"><input type="checkbox" data-usage="shortterm" value="Short Term Accommodation" onchange="onUsageChange(this)"><i class="fas fa-clock"></i> Short Term Accommodation</label>
+                        <label class="property-usage-item"><input type="checkbox" data-usage="rental" value="Private Rental" onchange="onUsageChange(this)"><i class="fas fa-key"></i> Private Rental</label>
+                        <label class="property-usage-item"><input type="checkbox" data-usage="airbnb" value="Air BNB" onchange="onUsageChange(this)"><i class="fas fa-bed"></i> Air BNB</label>
+                        <label class="property-usage-item"><input type="checkbox" data-usage="temporary" value="Temporary Install" onchange="onUsageChange(this)"><i class="fas fa-tools"></i> Temporary Install</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-file-alt"></i> Certificate Reference</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Certificate Number</label>
+                        <input type="text" id="certNumber" readonly>
+                        <div class="cert-number-tools">
+                            <select id="certNumberMode" onchange="toggleCertNumberMode()">
+                                <option value="auto">Auto</option>
+                                <option value="manual">Manual</option>
+                            </select>
+                            <button type="button" class="btn-mini" onclick="forceGenerateCertNumber()"><i class="fas fa-sync-alt"></i> New</button>
+                        </div>
+                        <div class="cert-num-info" id="certNumInfoBox"><i class="fas fa-magic"></i> Auto-generated from postcode</div>
+                    </div>
+                    <div class="form-group"><label>Certificate Date</label><input type="date" id="certDate"></div>
+                </div>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" disabled><i class="fas fa-arrow-left"></i></button>
+                <div class="progress-info">1 of 11</div>
+                <button class="nav-next" onclick="nextSection()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 2. INSPECTOR -->
+        <div class="form-section" id="sec-1">
+            <div class="form-header">
+                <div><h2><i class="fas fa-user-shield" style="color:#e63946"></i> Inspector</h2><p>Inspector details &amp; declaration</p></div>
+                <div class="step-indicator">2 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-id-badge"></i> Inspector Details</div>
+                <div class="declaration-box"><strong>DECLARATION:</strong> I/we being the competent person(s) responsible for the inspection of the fire alarm system, CERTIFY that the said work complies with BS 5839.</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Inspector Name <span class="required">*</span></label>
+                        <div class="combo-container">
+                            <input type="text" id="inspectorName" value="Sajid">
+                            <button class="combo-toggle" onclick="toggleCombo(this)"><i class="fas fa-chevron-down"></i></button>
+                            <div class="combo-dropdown">
+                                <div class="combo-option" onclick="selectCombo(this,'inspectorName')">Sajid</div>
+                                <div class="combo-option" onclick="selectCombo(this,'inspectorName')">HASSAN ADAM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Inspector Company</label><input type="text" id="inspectorCompany" value="FRA PRO"></div>
+                    <div class="form-group"><label>Inspector ID</label><input type="text" id="inspectorId"></div>
+                    <div class="form-group">
+                        <label>Certification</label>
+                        <div class="combo-container">
+                            <input type="text" id="certification">
+                            <button class="combo-toggle" onclick="toggleCombo(this)"><i class="fas fa-chevron-down"></i></button>
+                            <div class="combo-dropdown">
+                                <div class="combo-option" onclick="selectCombo(this,'certification')">AICO Expert Installer</div>
+                                <div class="combo-option" onclick="selectCombo(this,'certification')">NICEIC Approved</div>
+                                <div class="combo-option" onclick="selectCombo(this,'certification')">BAFE SP203-1</div>
+                                <div class="combo-option" onclick="selectCombo(this,'certification')">FIA Qualified</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Cert No.</label><input type="text" id="certificationNumber"></div>
+                    <div class="form-group"><label>Inspection Date <span class="required">*</span></label><input type="date" id="inspectionDate" onchange="autoCalcNextInspectionDate()"></div>
+                    <div class="form-group full-width"><label>Inspector Address</label><textarea id="inspectorAddress" rows="2">127 Baron Road, Dagenham, Essex, United Kingdom</textarea></div>
+                    <div class="form-group"><label>Postcode</label><input type="text" id="inspectorPostcode" value="RM8 1TX"></div>
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-signature" style="color:#e63946"></i> Inspector Signature</label>
+                        <div class="signature-inline-area" id="inspectorSigArea" onclick="document.getElementById('inspectorSigFile').click()">
+                            <i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p>
+                        </div>
+                        <input type="file" id="inspectorSigFile" class="hidden-file" accept="image/*" onchange="handleSignatureUpload(event,'inspector')">
+                    </div>
+                </div>
+                <div class="recommend-box" style="margin-top:16px"><strong>RECOMMENDATION:</strong> I RECOMMEND the system is inspected after:</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Period</label>
+                        <select id="nextInspectionMonths" onchange="autoCalcNextInspectionDate()">
+                            <option value="">Select</option>
+                            <option value="1">1 month</option>
+                            <option value="3">3 months</option>
+                            <option value="6">6 months</option>
+                            <option value="12">12 months</option>
+                            <option value="24">24 months</option>
+                            <option value="36">36 months</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Next Date <span class="auto">(auto)</span></label>
+                        <input type="date" id="nextInspectionDateAuto" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Back</button>
+                <div class="progress-info">2 of 11</div>
+                <button class="nav-next" onclick="nextSection()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 3. CONTRACTOR -->
+        <div class="form-section" id="sec-2">
+            <div class="form-header">
+                <div><h2><i class="fas fa-hard-hat" style="color:#e63946"></i> Contractor</h2><p>Company details</p></div>
+                <div class="step-indicator">3 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-building"></i> Contractor / Company</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Contractor Name <span class="required">*</span></label>
+                        <div class="combo-container">
+                            <input type="text" id="contractorPersonName" value="HASSAN ADAM">
+                            <button class="combo-toggle" onclick="toggleCombo(this)"><i class="fas fa-chevron-down"></i></button>
+                            <div class="combo-dropdown">
+                                <div class="combo-option" onclick="selectCombo(this,'contractorPersonName')">HASSAN ADAM</div>
+                                <div class="combo-option" onclick="selectCombo(this,'contractorPersonName')">Sajid</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Trading Title</label><input type="text" id="tradingTitle" value="Group Tech Solutions UK"></div>
+                    <div class="form-group"><label>Company Reg.</label><input type="text" id="companyReg"></div>
+                    <div class="form-group"><label>VAT</label><input type="text" id="vatNumber"></div>
+                    <div class="form-group full-width"><label>Address</label><textarea id="companyAddress" rows="2">Unit 16, Office 2, Midas Business Centre, Wantz Road, Dagenham</textarea></div>
+                    <div class="form-group"><label>Postcode</label><input type="text" id="companyPostcode" value="RM10 8PS"></div>
+                    <div class="form-group">
+                        <label>Scheme Reg.</label>
+                        <div class="combo-container">
+                            <input type="text" id="schemeReg">
+                            <button class="combo-toggle" onclick="toggleCombo(this)"><i class="fas fa-chevron-down"></i></button>
+                            <div class="combo-dropdown">
+                                <div class="combo-option" onclick="selectCombo(this,'schemeReg')">NICEIC</div>
+                                <div class="combo-option" onclick="selectCombo(this,'schemeReg')">NAPIT</div>
+                                <div class="combo-option" onclick="selectCombo(this,'schemeReg')">BAFE SP203-1</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-signature" style="color:#e63946"></i> Contractor Signature</label>
+                        <div class="signature-inline-area" id="contractorSigArea" onclick="document.getElementById('contractorSigFile').click()">
+                            <i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p>
+                        </div>
+                        <input type="file" id="contractorSigFile" class="hidden-file" accept="image/*" onchange="handleSignatureUpload(event,'contractor')">
+                    </div>
+                </div>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Back</button>
+                <div class="progress-info">3 of 11</div>
+                <button class="nav-next" onclick="nextSection()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 4. SYSTEM -->
+        <div class="form-section" id="sec-3">
+            <div class="form-header">
+                <div><h2><i class="fas fa-cogs" style="color:#e63946"></i> System</h2><p>System type &amp; details</p></div>
+                <div class="step-indicator">4 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-fire-extinguisher"></i> Fire Alarm System</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Grade / Type</label>
+                        <div class="combo-container">
+                            <input type="text" id="systemGrade">
+                            <button class="combo-toggle" onclick="toggleCombo(this)"><i class="fas fa-chevron-down"></i></button>
+                            <div class="combo-dropdown">
+                                <div class="combo-option" onclick="selectCombo(this,'systemGrade')">Grade A</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemGrade')">Grade B</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemGrade')">Grade C</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemGrade')">Grade D1</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemGrade')">Grade D2</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemGrade')">Conventional</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemGrade')">Addressable</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemGrade')">Wireless</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Category</label>
+                        <div class="combo-container">
+                            <input type="text" id="systemCategory">
+                            <button class="combo-toggle" onclick="toggleCombo(this)"><i class="fas fa-chevron-down"></i></button>
+                            <div class="combo-dropdown">
+                                <div class="combo-option" onclick="selectCombo(this,'systemCategory')">LD1</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemCategory')">LD2</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemCategory')">LD3</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemCategory')">PD1</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemCategory')">PD2</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemCategory')">Category L1</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemCategory')">Category L2</div>
+                                <div class="combo-option" onclick="selectCombo(this,'systemCategory')">Category M</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Installation Date</label><input type="date" id="installationDate"></div>
+                    <div class="form-group"><label>Last Service</label><input type="date" id="lastServiceDate"></div>
+                    <div class="form-group"><label>Interconnection</label>
+                        <div class="combo-container">
+                            <input type="text" id="interconnection">
+                            <button class="combo-toggle" onclick="toggleCombo(this)"><i class="fas fa-chevron-down"></i></button>
+                            <div class="combo-dropdown">
+                                <div class="combo-option" onclick="selectCombo(this,'interconnection')">Hardwired</div>
+                                <div class="combo-option" onclick="selectCombo(this,'interconnection')">RF</div>
+                                <div class="combo-option" onclick="selectCombo(this,'interconnection')">Hardwired + RF</div>
+                                <div class="combo-option" onclick="selectCombo(this,'interconnection')">Standalone</div>
+                                <div class="combo-option" onclick="selectCombo(this,'interconnection')">Loop</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Floors / Zones</label><input type="number" id="numFloors" min="1" max="999"></div>
+                </div>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Back</button>
+                <div class="progress-info">4 of 11</div>
+                <button class="nav-next" onclick="nextSection()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 5. DEVICES -->
+        <div class="form-section" id="sec-4">
+            <div class="form-header">
+                <div><h2><i class="fas fa-broadcast-tower" style="color:#e63946"></i> Devices</h2><p>Detection devices</p></div>
+                <div class="step-indicator">5 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-calculator"></i> Device Summary <span class="auto">(auto)</span></div>
+                <div class="auto-count-banner"><i class="fas fa-magic"></i> Auto-counted from the device table below.</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Smoke</label><input type="number" id="smokeCount" value="0" readonly></div>
+                    <div class="form-group"><label>Heat</label><input type="number" id="heatCount" value="0" readonly></div>
+                    <div class="form-group"><label>CO</label><input type="number" id="coCount" value="0" readonly></div>
+                    <div class="form-group"><label>Multi-sensor</label><input type="number" id="multiCount" value="0" readonly></div>
+                    <div class="form-group"><label>Call Points</label><input type="number" id="callPointCount" value="0" readonly></div>
+                    <div class="form-group"><label>Sounders</label><input type="number" id="sounderCount" value="0" readonly></div>
+                    <div class="form-group"><label>Sounder Built-in</label><input type="number" id="sounderDetectorCount" value="0" readonly></div>
+                    <div class="form-group"><label><strong>Total</strong></label><input type="number" id="totalDeviceCount" value="0" readonly style="font-size:15px;font-weight:800;color:#e63946;background:#fff5f5!important;border-color:#e63946"></div>
+                </div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-list-alt"></i> Device Details</div>
+                <div style="overflow-x:auto">
+                    <table class="dynamic-table" id="deviceTable">
+                        <thead><tr>
+                            <th style="width:18%">Type</th>
+                            <th style="width:20%">Make</th>
+                            <th style="width:20%">Model</th>
+                            <th style="width:32%">Location</th>
+                            <th style="width:10%"></th>
+                        </tr></thead>
+                        <tbody id="deviceTableBody"></tbody>
+                    </table>
+                </div>
+                <button class="btn-add-row" onclick="addDeviceRow()"><i class="fas fa-plus"></i> Add Device</button>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Back</button>
+                <div class="progress-info">5 of 11</div>
+                <button class="nav-next" onclick="nextSection()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 6. STATUS -->
+        <div class="form-section" id="sec-5">
+            <div class="form-header">
+                <div><h2><i class="fas fa-heartbeat" style="color:#e63946"></i> Status</h2><p>System condition</p></div>
+                <div class="step-indicator">6 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-check-circle"></i> System Status</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Overall Condition</label><select id="overallCondition"><option value="">Select</option><option>Good</option><option>Satisfactory</option><option>Poor</option><option>Unsatisfactory</option></select></div>
+                    <div class="form-group"><label>Power Supply</label><select id="powerSupply"><option value="">Select</option><option>Mains Powered</option><option>Battery Powered</option><option>Mains + Battery</option><option>Faulty</option></select></div>
+                    <div class="form-group"><label>Battery Condition</label><select id="batteryCondition"><option value="">Select</option><option>Good</option><option>Low</option><option>Replaced</option><option>N/A</option></select></div>
+                    <div class="form-group"><label>Wiring Condition</label><select id="wiringCondition"><option value="">Select</option><option>Good</option><option>Satisfactory</option><option>Poor</option><option>N/A</option></select></div>
+                </div>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Back</button>
+                <div class="progress-info">6 of 11</div>
+                <button class="nav-next" onclick="nextSection()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 7. TESTS -->
+        <div class="form-section" id="sec-6">
+            <div class="form-header">
+                <div><h2><i class="fas fa-clipboard-check" style="color:#e63946"></i> Tests</h2><p>Test results</p></div>
+                <div class="step-indicator">7 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-vial"></i> Test Results</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Alarm Test</label><select id="alarmTest"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div>
+                    <div class="form-group"><label>Battery Test</label><select id="batteryTest"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div>
+                    <div class="form-group"><label>Detector Sensitivity</label><select id="detectorSensitivity"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div>
+                    <div class="form-group"><label>Manual Call Points</label><select id="manualCallPoints"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div>
+                    <div class="form-group"><label>Interconnection Test</label><select id="interconnectionTest"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div>
+                    <div class="form-group"><label>Sounder Test</label><select id="sounderTest"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div>
+                </div>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Back</button>
+                <div class="progress-info">7 of 11</div>
+                <button class="nav-next" onclick="nextSection()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 8. MAINTENANCE -->
+        <div class="form-section" id="sec-7">
+            <div class="form-header">
+                <div><h2><i class="fas fa-tools" style="color:#e63946"></i> Maintenance</h2><p>Actions taken</p></div>
+                <div class="step-indicator">8 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-wrench"></i> Maintenance Actions</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Batteries Replaced</label><select id="batteriesReplaced"><option value="">Select</option><option>Yes</option><option>No</option><option>N/A</option></select></div>
+                    <div class="form-group"><label>Detectors Cleaned</label><select id="detectorsCleaned"><option value="">Select</option><option>Yes</option><option>No</option><option>N/A</option></select></div>
+                    <div class="form-group"><label>System Serviced</label><select id="systemServiced"><option value="">Select</option><option>Yes</option><option>No</option><option>N/A</option></select></div>
+                    <div class="form-group"><label>Detectors Replaced</label><select id="detectorsReplaced"><option value="">Select</option><option>Yes</option><option>No</option><option>N/A</option></select></div>
+                </div>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Back</button>
+                <div class="progress-info">8 of 11</div>
+                <button class="nav-next" onclick="nextSection()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 9. COMPLIANCE -->
+        <div class="form-section" id="sec-8">
+            <div class="form-header">
+                <div><h2><i class="fas fa-certificate" style="color:#e63946"></i> Compliance</h2><p>Overall result</p></div>
+                <div class="step-indicator">9 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-shield-alt"></i> Compliance Status</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Urgent Action Required</label><select id="urgentAction"><option value="">Select</option><option>No</option><option>Yes</option></select></div>
+                    <div class="form-group"><label>BS 5839 Compliant</label><select id="bsCompliant"><option value="">Select</option><option>Yes</option><option>No</option><option>Partial</option></select></div>
+                    <div class="form-group"><label>Certificate Issued</label><select id="certIssued"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+                    <div class="form-group"><label>Overall Result</label><select id="overallResult"><option value="">Select</option><option>Satisfactory</option><option>Unsatisfactory</option></select></div>
+                </div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-exclamation-triangle"></i> Defects &amp; Recommendations</div>
+                <div class="form-grid single">
+                    <div class="form-group"><label>Defects Found</label><textarea id="defectsFound" rows="3"></textarea></div>
+                    <div class="form-group"><label>Recommendations</label><textarea id="recommendations" rows="3"></textarea></div>
+                </div>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Back</button>
+                <div class="progress-info">9 of 11</div>
+                <button class="nav-next" onclick="nextSection()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 10. OBSERVATIONS -->
+        <div class="form-section" id="sec-9">
+            <div class="form-header">
+                <div><h2><i class="fas fa-eye" style="color:#e63946"></i> Observations</h2><p>Notes &amp; observations</p></div>
+                <div class="step-indicator">10 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-clipboard"></i> General Observations</div>
+                <div class="form-grid single">
+                    <div class="form-group"><label>Observations</label><textarea id="observations" rows="5"></textarea></div>
+                </div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-exclamation-circle"></i> Specific Observations</div>
+                <div style="overflow-x:auto">
+                    <table class="dynamic-table" id="observationTable">
+                        <thead><tr>
+                            <th style="width:20%">Area</th>
+                            <th style="width:15%">Category</th>
+                            <th style="width:40%">Detail</th>
+                            <th style="width:15%">Priority</th>
+                            <th style="width:10%"></th>
+                        </tr></thead>
+                        <tbody id="observationTableBody"></tbody>
+                    </table>
+                </div>
+                <button class="btn-add-row" onclick="addObservationRow()"><i class="fas fa-plus"></i> Add Observation</button>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Back</button>
+                <div class="progress-info">10 of 11</div>
+                <button class="nav-next" onclick="nextSection()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 11. LOGO -->
+        <div class="form-section" id="sec-10">
+            <div class="form-header">
+                <div><h2><i class="fas fa-image" style="color:#e63946"></i> Logo</h2><p>Company logo upload</p></div>
+                <div class="step-indicator">11 / 11</div>
+            </div>
+            <div class="form-card">
+                <div class="form-card-title"><i class="fas fa-image"></i> Company Logo</div>
+                <div class="form-grid single">
+                    <div class="form-group"><label>Logo</label>
+                        <div class="signature-upload-area" id="companyLogoArea" onclick="document.getElementById('companyLogoFile').click()">
+                            <i class="fas fa-cloud-upload-alt"></i><p>Upload logo</p>
+                        </div>
+                        <input type="file" id="companyLogoFile" class="hidden-file" accept="image/*" onchange="handleSignatureUpload(event,'companyLogo')">
+                    </div>
+                </div>
+            </div>
+            <div class="form-navigation">
+                <button class="nav-prev" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Back</button>
+                <div class="progress-info">11 of 11</div>
+                <button class="nav-finish" onclick="showPreview()"><i class="fas fa-check-circle"></i> Finish &amp; Preview</button>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- PREVIEW -->
+<div class="preview-overlay" id="previewOverlay">
+    <div class="preview-container">
+        <div class="preview-toolbar">
+            <div class="preview-toolbar-title"><i class="fas fa-file-alt"></i> Certificate Preview</div>
+            <div class="preview-toolbar-actions">
+                <button class="nav-btn btn-generate" onclick="generatePDFText()"><i class="fas fa-file-pdf"></i> <span>PDF Text</span></button>
+                <button class="nav-btn btn-generate-img" onclick="generatePDFProtected()"><i class="fas fa-file-image"></i> <span>PDF Protected</span></button>
+                <button class="nav-btn btn-reset" onclick="closePreview()"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div id="certificateContent"></div>
+    </div>
+</div>
+
+<div class="generating-overlay" id="genOverlay">
+    <div class="generating-box"><i class="fas fa-cog spinner"></i><p id="genMsg">Generating PDF...</p></div>
+</div>
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMessage">Done</span></div>
+
+<script>
+// ============================================================
+// GLOBALS
+// ============================================================
+let currentIdx = 0;
+const totalSections = 11;
+let signatures = { inspector: null, contractor: null, companyLogo: null };
+let certNumberManual = false;
+let autosaveTimer = null;
+
+const gv = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+const fmtDate = d => { if (!d) return ''; try { return new Date(d).toLocaleDateString('en-GB'); } catch(e) { return d; } };
+
+// ============================================================
+// AUTOSAVE
+// ============================================================
+function scheduleAutosave() {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(() => {
+        const ind = document.getElementById('autosaveIndicator');
+        ind.classList.add('show');
+        setTimeout(() => ind.classList.remove('show'), 2000);
+    }, 1500);
+}
+document.addEventListener('input', scheduleAutosave);
+document.addEventListener('change', scheduleAutosave);
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    const icons = { success: 'fa-check-circle', error: 'fa-times-circle', info: 'fa-info-circle' };
+    t.className = 'toast ' + type;
+    t.querySelector('i').className = 'fas ' + (icons[type] || 'fa-check-circle');
+    document.getElementById('toastMessage').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function goToSection(idx) {
+    document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-' + idx).classList.add('active');
+    document.querySelector('[data-index="' + idx + '"]').classList.add('active');
+    currentIdx = idx;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextSection() { if (currentIdx < totalSections - 1) { markCompleted(currentIdx); goToSection(currentIdx + 1); } }
+function prevSection() { if (currentIdx > 0) goToSection(currentIdx - 1); }
+function markCompleted(idx) { const item = document.querySelector('[data-index="' + idx + '"]'); if (item) item.classList.add('completed'); }
+
+document.querySelectorAll('.sidebar-item').forEach(item => {
+    item.addEventListener('click', () => goToSection(parseInt(item.dataset.index)));
+});
+
+// ============================================================
+// CERT NUMBER
+// ============================================================
+function onPostcodeInput() { if (!certNumberManual) generateCertNumber(); }
+
+function generateCertNumber() {
+    const type = document.getElementById('certType').value === 'commercial' ? 'COM' : 'DOM';
+    const pc = (gv('postcode') || '').replace(/\s+/g, '').toUpperCase();
+    const prefix = pc || type;
+    const yr = new Date().getFullYear().toString().slice(-2);
+    const rnd = Math.floor(1000 + Math.random() * 9000);
+    const num = `FAC-${prefix}-${yr}-${rnd}`;
+    const el = document.getElementById('certNumber');
+    el.value = num;
+    el.readOnly = true;
+    el.classList.remove('manual-cert');
+    certNumberManual = false;
+    document.getElementById('certNumberMode').value = 'auto';
+    document.getElementById('certNumInfoBox').innerHTML = '<i class="fas fa-magic"></i> Auto-generated from postcode';
+    document.getElementById('certNumInfoBox').className = 'cert-num-info';
+}
+
+function forceGenerateCertNumber() { generateCertNumber(); }
+
+function toggleCertNumberMode() {
+    const mode = document.getElementById('certNumberMode').value;
+    const el = document.getElementById('certNumber');
+    const info = document.getElementById('certNumInfoBox');
+    if (mode === 'manual') {
+        certNumberManual = true;
+        el.readOnly = false;
+        el.classList.add('manual-cert');
+        info.innerHTML = '<i class="fas fa-edit"></i> Manual entry';
+        info.className = 'cert-num-info manual-info';
+    } else {
+        certNumberManual = false;
+        generateCertNumber();
+    }
+}
+
+function onCertTypeChange() { if (!certNumberManual) generateCertNumber(); }
+
+// ============================================================
+// PDF FILENAME
+// ============================================================
+function getPdfFilename() {
+    const pc   = (gv('postcode') || '').trim().toUpperCase().replace(/\s+/g, '-') || 'FAC';
+    const cert = (gv('certNumber') || '').trim() || 'CERT';
+    return `FAC-${pc}-${cert}.pdf`;
+}
+
+// ============================================================
+// DATES
+// ============================================================
+function autoCalcNextInspectionDate() {
+    const base = document.getElementById('inspectionDate').value;
+    const months = parseInt(document.getElementById('nextInspectionMonths').value) || 0;
+    if (!base || !months) return;
+    const d = new Date(base);
+    d.setMonth(d.getMonth() + months);
+    document.getElementById('nextInspectionDateAuto').value = d.toISOString().split('T')[0];
+}
+
+// ============================================================
+// PROPERTY USAGE
+// ============================================================
+function onUsageChange(cb) {
+    cb.closest('.property-usage-item').classList.toggle('checked', cb.checked);
+}
+function getSelectedUsages() {
+    return Array.from(document.querySelectorAll('[data-usage]')).filter(cb => cb.checked).map(cb => cb.value);
+}
+
+// ============================================================
+// COMBO
+// ============================================================
+function toggleCombo(btn) {
+    const dd = btn.nextElementSibling;
+    const wasOpen = dd.classList.contains('show');
+    document.querySelectorAll('.combo-dropdown.show').forEach(d => d.classList.remove('show'));
+    if (!wasOpen) dd.classList.add('show');
+}
+function selectCombo(el, targetId) {
+    document.getElementById(targetId).value = el.textContent.trim();
+    el.closest('.combo-dropdown').classList.remove('show');
+    scheduleAutosave();
+}
+document.addEventListener('click', e => {
+    if (!e.target.closest('.combo-container')) document.querySelectorAll('.combo-dropdown.show').forEach(d => d.classList.remove('show'));
+    if (!e.target.closest('.td-combo')) document.querySelectorAll('.td-combo-drop.show').forEach(d => d.classList.remove('show'));
+});
+
+// ============================================================
+// SIGNATURES / LOGO
+// ============================================================
+function handleSignatureUpload(event, key) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+        signatures[key] = ev.target.result;
+        if (key === 'inspector') updateSigArea('inspectorSigArea', ev.target.result, 'inspector', 'inspectorSigFile');
+        else if (key === 'contractor') updateSigArea('contractorSigArea', ev.target.result, 'contractor', 'contractorSigFile');
+        else if (key === 'companyLogo') {
+            updateLogoArea(ev.target.result);
+            document.getElementById('navLogo').innerHTML = `<img src="${ev.target.result}" style="max-width:100%;max-height:100%;object-fit:contain">`;
+        }
+        scheduleAutosave();
+    };
+    reader.readAsDataURL(file);
+}
+
+function updateSigArea(areaId, src, key, fileId) {
+    const area = document.getElementById(areaId);
+    area.classList.add('has-image');
+    area.onclick = null;
+    area.innerHTML = `<img src="${src}" class="signature-preview-small">
+        <div class="signature-actions">
+            <button class="btn-sig btn-sig-change" onclick="document.getElementById('${fileId}').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button>
+            <button class="btn-sig btn-sig-remove" onclick="removeSig('${key}','${areaId}','${fileId}');event.stopPropagation()"><i class="fas fa-trash"></i></button>
+        </div>`;
+}
+
+function updateLogoArea(src) {
+    const area = document.getElementById('companyLogoArea');
+    area.classList.add('has-image');
+    area.onclick = null;
+    area.innerHTML = `<img src="${src}" class="signature-preview" style="max-height:100px">
+        <div class="signature-actions">
+            <button class="btn-sig btn-sig-change" onclick="document.getElementById('companyLogoFile').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button>
+            <button class="btn-sig btn-sig-remove" onclick="removeSig('companyLogo','companyLogoArea','companyLogoFile');event.stopPropagation()"><i class="fas fa-trash"></i></button>
+        </div>`;
+}
+
+function removeSig(key, areaId, fileId) {
+    signatures[key] = null;
+    const area = document.getElementById(areaId);
+    area.classList.remove('has-image');
+    if (key === 'companyLogo') {
+        area.innerHTML = '<i class="fas fa-cloud-upload-alt"></i><p>Upload logo</p>';
+        area.onclick = () => document.getElementById(fileId).click();
+        document.getElementById('navLogo').innerHTML = '<span style="font-size:8px;font-weight:700;color:#1a1a2e;text-align:center;line-height:1.1">GROUP<br>TECH</span>';
+    } else {
+        area.innerHTML = '<i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p>';
+        area.onclick = () => document.getElementById(fileId).click();
+    }
+    document.getElementById(fileId).value = '';
+}
+
+// ============================================================
+// DEVICE TABLE
+// ============================================================
+const deviceTypes  = ['Smoke Detector','Heat Detector','CO Detector','Multi-Sensor','Manual Call Point','Sounder','Sounder Detector','Control Panel','Repeater Panel','Other'];
+const deviceMakes  = ['Aico','Hochiki','Apollo','System Sensor','Kidde','Ei Electronics','Hyfire','Nittan','C-TEC','Ziton','Fike','Gent','Siemens','Honeywell','Other'];
+const obsCats      = ['Critical','Major','Minor','Advisory','Informational'];
+const obsPrios     = ['Immediate','Urgent','Routine','Low'];
+
+function addDeviceRow() {
+    const tbody = document.getElementById('deviceTableBody');
+    const rowNum = tbody.rows.length + 1;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+        <td><div class="td-combo">
+            <input type="text" oninput="filterTdDrop(this,deviceTypes)" onfocus="openTdDrop(this,deviceTypes)" onblur="setTimeout(closeTdDrops,200)" onchange="updateDeviceCounts()">
+            <button class="td-combo-btn" type="button" onmousedown="event.preventDefault();openTdDrop(this.previousElementSibling,deviceTypes)">▼</button>
+            <div class="td-combo-drop"></div>
+        </div></td>
+        <td><div class="td-combo">
+            <input type="text" oninput="filterTdDrop(this,deviceMakes)" onfocus="openTdDrop(this,deviceMakes)" onblur="setTimeout(closeTdDrops,200)">
+            <button class="td-combo-btn" type="button" onmousedown="event.preventDefault();openTdDrop(this.previousElementSibling,deviceMakes)">▼</button>
+            <div class="td-combo-drop"></div>
+        </div></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><button class="btn-remove-row" onclick="removeRow(this,'deviceTableBody')"><i class="fas fa-times"></i></button></td>`;
+    tbody.appendChild(tr);
+    updateDeviceCounts();
+}
+
+function updateDeviceCounts() {
+    const rows = document.querySelectorAll('#deviceTableBody tr');
+    let smoke=0,heat=0,co=0,multi=0,cp=0,sounder=0,sounderDet=0;
+    rows.forEach(r => {
+        const t = (r.querySelector('td:first-child input')?.value || '').toLowerCase();
+        if (t.includes('smoke')) smoke++;
+        else if (t.includes('heat')) heat++;
+        else if (t.includes('co') || t.includes('carbon')) co++;
+        else if (t.includes('multi')) multi++;
+        else if (t.includes('call')) cp++;
+        else if (t.includes('sounder detector') || t.includes('sounder/det')) sounderDet++;
+        else if (t.includes('sounder')) sounder++;
+    });
+    document.getElementById('smokeCount').value           = smoke;
+    document.getElementById('heatCount').value            = heat;
+    document.getElementById('coCount').value              = co;
+    document.getElementById('multiCount').value           = multi;
+    document.getElementById('callPointCount').value       = cp;
+    document.getElementById('sounderCount').value         = sounder;
+    document.getElementById('sounderDetectorCount').value = sounderDet;
+    document.getElementById('totalDeviceCount').value     = rows.length;
+}
+
+function addObservationRow() {
+    const tbody = document.getElementById('observationTableBody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+        <td><input type="text"></td>
+        <td><div class="td-combo">
+            <input type="text" oninput="filterTdDrop(this,obsCats)" onfocus="openTdDrop(this,obsCats)" onblur="setTimeout(closeTdDrops,200)">
+            <button class="td-combo-btn" type="button" onmousedown="event.preventDefault();openTdDrop(this.previousElementSibling,obsCats)">▼</button>
+            <div class="td-combo-drop"></div>
+        </div></td>
+        <td><input type="text"></td>
+        <td><div class="td-combo">
+            <input type="text" oninput="filterTdDrop(this,obsPrios)" onfocus="openTdDrop(this,obsPrios)" onblur="setTimeout(closeTdDrops,200)">
+            <button class="td-combo-btn" type="button" onmousedown="event.preventDefault();openTdDrop(this.previousElementSibling,obsPrios)">▼</button>
+            <div class="td-combo-drop"></div>
+        </div></td>
+        <td><button class="btn-remove-row" onclick="removeRow(this,'observationTableBody')"><i class="fas fa-times"></i></button></td>`;
+    tbody.appendChild(tr);
+}
+
+function removeRow(btn, tbodyId) {
+    btn.closest('tr').remove();
+    if (tbodyId === 'deviceTableBody') updateDeviceCounts();
+}
+
+// ============================================================
+// TD COMBO
+// ============================================================
+function openTdDrop(inp, items) {
+    closeTdDrops();
+    const wrap = inp.closest('.td-combo');
+    const drop = wrap.querySelector('.td-combo-drop');
+    const val  = inp.value.toLowerCase();
+    const list = val ? items.filter(i => i.toLowerCase().includes(val)) : items;
+    drop.innerHTML = list.length
+        ? list.map(i => `<div>${i}</div>`).join('')
+        : '<div style="color:#999;font-style:italic">No results</div>';
+    drop.querySelectorAll('div').forEach(d => {
+        d.addEventListener('mousedown', e => {
+            e.preventDefault();
+            inp.value = d.textContent;
+            drop.classList.remove('show');
+            if (inp.closest('#deviceTableBody')) updateDeviceCounts();
+            scheduleAutosave();
+        });
+    });
+    drop.classList.add('show');
+}
+function filterTdDrop(inp, items) { openTdDrop(inp, items); }
+function closeTdDrops() { document.querySelectorAll('.td-combo-drop.show').forEach(d => d.classList.remove('show')); }
+
+// ============================================================
+// STATUS CLASS
+// ============================================================
+function statusClass(val) {
+    if (!val) return '';
+    const v = val.toLowerCase();
+    if (['pass','yes','good','satisfactory','mains powered','mains + battery'].some(x => v === x)) return 'status-pass';
+    if (['fail','no','poor','unsatisfactory','faulty'].some(x => v === x)) return 'status-fail';
+    return 'status-na';
+}
+
+// ============================================================
+// BUILD CERTIFICATE
+// ============================================================
+function buildCertificateHTML() {
+    const certType      = document.getElementById('certType').value;
+    const certTypeLabel = certType === 'commercial' ? 'Commercial' : 'Domestic';
+    const usages        = getSelectedUsages();
+
+    const clientName      = gv('clientName');
+    const propertyType    = gv('propertyType');
+    const installAddress  = gv('installAddress');
+    const postcode        = gv('postcode');
+    const uprn            = gv('uprn');
+    const certNumber      = gv('certNumber');
+    const certDate        = fmtDate(gv('certDate'));
+
+    const inspectorName     = gv('inspectorName');
+    const inspectorCompany  = gv('inspectorCompany');
+    const inspectorId       = gv('inspectorId');
+    const inspectorAddress  = gv('inspectorAddress');
+    const inspectorPostcode = gv('inspectorPostcode');
+    const certification     = gv('certification');
+    const certificationNum  = gv('certificationNumber');
+    const inspectionDate    = fmtDate(gv('inspectionDate'));
+    const nextDateAuto      = fmtDate(gv('nextInspectionDateAuto'));
+    const nextMonths        = gv('nextInspectionMonths');
+
+    const contractorPersonName = gv('contractorPersonName');
+    const tradingTitle         = gv('tradingTitle');
+    const companyReg           = gv('companyReg');
+    const vatNumber            = gv('vatNumber');
+    const companyAddress       = gv('companyAddress');
+    const companyPostcode      = gv('companyPostcode');
+    const schemeReg            = gv('schemeReg');
+
+    const systemGrade    = gv('systemGrade');
+    const systemCategory = gv('systemCategory');
+    const installDate    = fmtDate(gv('installationDate'));
+    const lastService    = fmtDate(gv('lastServiceDate'));
+    const interconnection= gv('interconnection');
+    const numFloors      = gv('numFloors');
+
+    const totalDevices   = gv('totalDeviceCount');
+    const smokeC         = gv('smokeCount');
+    const heatC          = gv('heatCount');
+    const coC            = gv('coCount');
+    const multiC         = gv('multiCount');
+    const callC          = gv('callPointCount');
+    const sounderC       = gv('sounderCount');
+    const sounderDetC    = gv('sounderDetectorCount');
+
+    const deviceRows = Array.from(document.querySelectorAll('#deviceTableBody tr')).map((r, i) => {
+        const cells = r.querySelectorAll('td');
+        return { n:i+1, type:cells[0]?.querySelector('input')?.value||'', make:cells[1]?.querySelector('input')?.value||'', model:cells[2]?.querySelector('input')?.value||'', location:cells[3]?.querySelector('input')?.value||'' };
+    });
+
+    const overallCond     = gv('overallCondition');
+    const powerSupply     = gv('powerSupply');
+    const batteryCond     = gv('batteryCondition');
+    const wiringCond      = gv('wiringCondition');
+    const alarmTest       = gv('alarmTest');
+    const batteryTest     = gv('batteryTest');
+    const detSensitivity  = gv('detectorSensitivity');
+    const callPoints      = gv('manualCallPoints');
+    const interconnectTest= gv('interconnectionTest');
+    const sounderTest     = gv('sounderTest');
+    const batReplaced     = gv('batteriesReplaced');
+    const detCleaned      = gv('detectorsCleaned');
+    const sysSeviced      = gv('systemServiced');
+    const detReplaced     = gv('detectorsReplaced');
+    const urgentAction    = gv('urgentAction');
+    const bsCompliant     = gv('bsCompliant');
+    const certIssued      = gv('certIssued');
+    const overallResult   = gv('overallResult');
+    const defects         = gv('defectsFound');
+    const recommendations = gv('recommendations');
+    const observations    = gv('observations');
+
+    const obsRows = Array.from(document.querySelectorAll('#observationTableBody tr')).map(r => {
+        const cells = r.querySelectorAll('td');
+        return { area:cells[0]?.querySelector('input')?.value||'', cat:cells[1]?.querySelector('input')?.value||'', detail:cells[2]?.querySelector('input')?.value||'', priority:cells[3]?.querySelector('input')?.value||'' };
+    });
+
+    const logoHTML = signatures.companyLogo
+        ? `<img src="${signatures.companyLogo}" style="max-width:220px;max-height:60px;object-fit:contain">`
+        : `<div style="font-size:17px;font-weight:900;color:#1a1a2e;line-height:1.2">GROUP TECH<br><span style="font-size:10px;font-weight:700;letter-spacing:1px;color:#e63946">SOLUTIONS UK</span></div>`;
+
+    const inspSigHTML = signatures.inspector
+        ? `<img src="${signatures.inspector}" style="max-height:32px;max-width:120px;object-fit:contain">`
+        : `<span style="font-size:9px;color:#aaa;font-style:italic">No signature</span>`;
+
+    const ctSigHTML = signatures.contractor
+        ? `<img src="${signatures.contractor}" style="max-height:32px;max-width:120px;object-fit:contain">`
+        : `<span style="font-size:9px;color:#aaa;font-style:italic">No signature</span>`;
+
+    const usageTagsHTML = usages.length
+        ? `<div class="cert-usage-tags">${usages.map(u=>`<span class="cert-usage-tag">${u}</span>`).join('')}</div>` : '';
+
+    const deviceTableHTML = deviceRows.length ? `
+        <table class="cert-table">
+            <thead><tr><th>#</th><th>Type</th><th>Make</th><th>Model</th><th>Location</th></tr></thead>
+            <tbody>${deviceRows.map(d=>`<tr><td>${d.n}</td><td>${d.type}</td><td>${d.make}</td><td>${d.model}</td><td>${d.location}</td></tr>`).join('')}</tbody>
+        </table>` : '<p style="font-size:10px;color:#999;padding:8px">No devices recorded.</p>';
+
+    const obsTableHTML = obsRows.length ? `
+        <table class="cert-table">
+            <thead><tr><th>Area</th><th>Category</th><th>Detail</th><th>Priority</th></tr></thead>
+            <tbody>${obsRows.map(o=>`<tr>
+                <td>${o.area}</td><td>${o.cat}</td><td>${o.detail}</td>
+                <td style="font-weight:700;color:${o.priority==='Immediate'?'#dc3545':o.priority==='Urgent'?'#e65c00':'#1a1a2e'}">${o.priority}</td>
+            </tr>`).join('')}</tbody>
+        </table>` : '';
+
+    return `<div class="certificate" id="certificateEl">
+        <div class="cert-header-top">
+            <div class="cert-logo-block"><div class="cert-company-logo">${logoHTML}</div></div>
+            <div class="cert-doc-id-block">
+                <div class="cert-doc-id-label">Certificate Type</div>
+                <div class="cert-doc-id">FAC — ${certTypeLabel}</div>
+                <div class="cert-doc-cert-num">${certNumber}</div>
+                <div style="font-size:9px;color:#666;margin-top:2px">${certDate}</div>
+            </div>
+        </div>
+        <div class="cert-title-block">
+            <h1>FIRE ALARM CERTIFICATE<br><span style="font-size:13px;color:#0f3460">${certTypeLabel} Property</span></h1>
+            <div class="subtitle">BS 5839 — IN-SERVICE INSPECTION &amp; MAINTENANCE CERTIFICATE</div>
+        </div>
+
+        <div class="cert-section">
+            <div class="cert-section-header">Property &amp; Client</div>
+            <table class="cert-table">
+                <tr><td class="label-cell">Client Name</td><td class="value-cell">${clientName}</td></tr>
+                <tr><td class="label-cell">Property Type</td><td class="value-cell">${propertyType}${usageTagsHTML}</td></tr>
+                <tr><td class="label-cell">Address</td><td class="value-cell">${installAddress}</td></tr>
+                <tr><td class="label-cell">Postcode</td><td class="value-cell">${postcode}</td></tr>
+                ${uprn ? `<tr><td class="label-cell">UPRN</td><td class="value-cell">${uprn}</td></tr>` : ''}
+            </table>
+        </div>
+
+        <div class="cert-section">
+            <div class="cert-section-header">Inspector &amp; Contractor Details</div>
+            <div class="cert-two-col">
+                <div class="cert-two-col-panel">
+                    <div class="panel-title">Inspector</div>
+                    <div class="row"><span class="lbl">Name:</span><span class="val">${inspectorName}</span></div>
+                    ${inspectorCompany ? `<div class="row"><span class="lbl">Company:</span><span class="val">${inspectorCompany}</span></div>` : ''}
+                    <div class="row"><span class="lbl">Address:</span><span class="val">${inspectorAddress}${inspectorPostcode ? ' ' + inspectorPostcode : ''}</span></div>
+                    ${inspectorId ? `<div class="row"><span class="lbl">ID:</span><span class="val">${inspectorId}</span></div>` : ''}
+                    ${certification ? `<div class="row"><span class="lbl">Cert:</span><span class="val">${certification}${certificationNum ? ' — ' + certificationNum : ''}</span></div>` : ''}
+                    <div class="row"><span class="lbl">Inspected:</span><span class="val">${inspectionDate}</span></div>
+                    <div class="cert-sig-block">
+                        <div style="font-size:9px;color:#888;margin-bottom:3px">Signature:</div>
+                        ${inspSigHTML}
+                    </div>
+                </div>
+                <div class="cert-two-col-panel">
+                    <div class="panel-title">Contractor</div>
+                    <div class="row"><span class="lbl">Name:</span><span class="val">${contractorPersonName}</span></div>
+                    ${tradingTitle ? `<div class="row"><span class="lbl">Company:</span><span class="val">${tradingTitle}</span></div>` : ''}
+                    <div class="row"><span class="lbl">Address:</span><span class="val">${companyAddress}${companyPostcode ? ' ' + companyPostcode : ''}</span></div>
+                    ${companyReg ? `<div class="row"><span class="lbl">Co. Reg:</span><span class="val">${companyReg}</span></div>` : ''}
+                    ${vatNumber ? `<div class="row"><span class="lbl">VAT:</span><span class="val">${vatNumber}</span></div>` : ''}
+                    ${schemeReg ? `<div class="row"><span class="lbl">Scheme:</span><span class="val">${schemeReg}</span></div>` : ''}
+                    <div class="cert-sig-block">
+                        <div style="font-size:9px;color:#888;margin-bottom:3px">Signature:</div>
+                        ${ctSigHTML}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cert-section">
+            <div class="cert-section-header">Declaration &amp; Recommendation</div>
+            <div class="cert-declaration-text"><strong>DECLARATION:</strong> I/we being the competent person(s) responsible for the inspection of the fire alarm system at the above premises, CERTIFY that the said work has been designed, installed, inspected and tested in accordance with BS 5839 and complies with the recommendations contained therein.</div>
+            ${nextMonths || nextDateAuto ? `<div class="cert-recommend-text"><strong>RECOMMENDATION:</strong> I RECOMMEND the system is inspected after <strong>${nextMonths ? nextMonths + ' month(s)' : ''}</strong>${nextDateAuto ? ` — Next inspection due: <strong>${nextDateAuto}</strong>` : ''}.</div>` : ''}
+        </div>
+
+        <div class="cert-section">
+            <div class="cert-section-header">System Details</div>
+            <table class="cert-table">
+                <tr><td class="label-cell">Grade / Type</td><td class="value-cell">${systemGrade}</td><td class="label-cell">Category</td><td class="value-cell">${systemCategory}</td></tr>
+                <tr><td class="label-cell">Installation Date</td><td class="value-cell">${installDate}</td><td class="label-cell">Last Service</td><td class="value-cell">${lastService}</td></tr>
+                <tr><td class="label-cell">Interconnection</td><td class="value-cell">${interconnection}</td><td class="label-cell">Floors / Zones</td><td class="value-cell">${numFloors}</td></tr>
+            </table>
+        </div>
+
+        <div class="cert-section">
+            <div class="cert-section-header">Device Summary</div>
+            <table class="cert-table">
+                <tr>
+                    <td class="label-cell">Smoke</td><td class="value-cell">${smokeC}</td>
+                    <td class="label-cell">Heat</td><td class="value-cell">${heatC}</td>
+                    <td class="label-cell">CO</td><td class="value-cell">${coC}</td>
+                    <td class="label-cell">Multi-sensor</td><td class="value-cell">${multiC}</td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Call Points</td><td class="value-cell">${callC}</td>
+                    <td class="label-cell">Sounders</td><td class="value-cell">${sounderC}</td>
+                    <td class="label-cell">Sounder/Det</td><td class="value-cell">${sounderDetC}</td>
+                    <td class="label-cell" style="background:#e63946;color:#fff"><strong>TOTAL</strong></td>
+                    <td class="value-cell" style="font-weight:900;font-size:13px;color:#e63946">${totalDevices}</td>
+                </tr>
+            </table>
+        </div>
+
+        ${deviceRows.length ? `<div class="cert-section"><div class="cert-section-header">Device Details</div>${deviceTableHTML}</div>` : ''}
+
+        <div class="cert-section">
+            <div class="cert-section-header">System Status &amp; Test Results</div>
+            <table class="cert-table">
+                <tr><td class="label-cell">Overall Condition</td><td class="value-cell ${statusClass(overallCond)}">${overallCond}</td><td class="label-cell">Power Supply</td><td class="value-cell ${statusClass(powerSupply)}">${powerSupply}</td></tr>
+                <tr><td class="label-cell">Battery</td><td class="value-cell ${statusClass(batteryCond)}">${batteryCond}</td><td class="label-cell">Wiring</td><td class="value-cell ${statusClass(wiringCond)}">${wiringCond}</td></tr>
+                <tr><td class="label-cell">Alarm Test</td><td class="value-cell ${statusClass(alarmTest)}">${alarmTest}</td><td class="label-cell">Battery Test</td><td class="value-cell ${statusClass(batteryTest)}">${batteryTest}</td></tr>
+                <tr><td class="label-cell">Detector Sensitivity</td><td class="value-cell ${statusClass(detSensitivity)}">${detSensitivity}</td><td class="label-cell">Manual Call Points</td><td class="value-cell ${statusClass(callPoints)}">${callPoints}</td></tr>
+                <tr><td class="label-cell">Interconnection Test</td><td class="value-cell ${statusClass(interconnectTest)}">${interconnectTest}</td><td class="label-cell">Sounder Test</td><td class="value-cell ${statusClass(sounderTest)}">${sounderTest}</td></tr>
+            </table>
+        </div>
+
+        <div class="cert-section">
+            <div class="cert-section-header">Maintenance Actions</div>
+            <table class="cert-table">
+                <tr><td class="label-cell">Batteries Replaced</td><td class="value-cell ${statusClass(batReplaced)}">${batReplaced}</td><td class="label-cell">Detectors Cleaned</td><td class="value-cell ${statusClass(detCleaned)}">${detCleaned}</td></tr>
+                <tr><td class="label-cell">System Serviced</td><td class="value-cell ${statusClass(sysSeviced)}">${sysSeviced}</td><td class="label-cell">Detectors Replaced</td><td class="value-cell ${statusClass(detReplaced)}">${detReplaced}</td></tr>
+            </table>
+        </div>
+
+        <div class="cert-section">
+            <div class="cert-section-header">Compliance &amp; Result</div>
+            <table class="cert-table">
+                <tr><td class="label-cell">Urgent Action</td><td class="value-cell ${urgentAction==='Yes'?'status-fail':'status-pass'}">${urgentAction}</td><td class="label-cell">BS 5839 Compliant</td><td class="value-cell ${statusClass(bsCompliant)}">${bsCompliant}</td></tr>
+                <tr><td class="label-cell">Certificate Issued</td><td class="value-cell ${statusClass(certIssued)}">${certIssued}</td><td class="label-cell"><strong>Overall Result</strong></td><td class="value-cell ${overallResult==='Satisfactory'?'status-pass':'status-fail'}" style="font-size:12px;font-weight:900">${overallResult}</td></tr>
+            </table>
+            ${defects ? `<div style="margin-top:8px"><strong style="font-size:10px;color:#e63946">Defects Found:</strong><div class="observation-box">${defects}</div></div>` : ''}
+            ${recommendations ? `<div style="margin-top:6px"><strong style="font-size:10px;color:#0f3460">Recommendations:</strong><div class="observation-box" style="border-left-color:#0f3460">${recommendations}</div></div>` : ''}
+        </div>
+
+        ${observations || obsRows.length ? `<div class="cert-section">
+            <div class="cert-section-header">Observations</div>
+            ${observations ? `<div class="observation-box">${observations}</div>` : ''}
+            ${obsTableHTML}
+        </div>` : ''}
+
+        <div class="cert-footer">
+            <strong>${tradingTitle || 'Group Tech Solutions UK'}</strong> — ${companyAddress || ''}${companyPostcode ? ' ' + companyPostcode : ''}<br>
+            Inspector: ${inspectorName}${inspectorCompany ? ' / ' + inspectorCompany : ''} | Cert No: ${certNumber} | Date: ${certDate}<br>
+            This certificate is issued in accordance with BS 5839 for the above premises. Keep for your records.
+        </div>
+    </div>`;
+}
+
+// ============================================================
+// PREVIEW
+// ============================================================
+function showPreview() {
+    document.getElementById('certificateContent').innerHTML = buildCertificateHTML();
+    document.getElementById('previewOverlay').classList.add('show');
+}
+function closePreview() { document.getElementById('previewOverlay').classList.remove('show'); }
+document.getElementById('previewOverlay').addEventListener('click', e => { if (e.target === document.getElementById('previewOverlay')) closePreview(); });
+
+// ============================================================
+// PDF TEXT
+// ============================================================
+function generatePDFText() {
+    document.getElementById('genMsg').textContent = 'Generating PDF...';
+    document.getElementById('genOverlay').classList.add('show');
+    setTimeout(() => {
+        try {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            const pw = 210, ml = 14, mr = 196, cw = mr - ml;
+            let y = 14;
+
+            if (signatures.companyLogo) { try { doc.addImage(signatures.companyLogo,'PNG',mr-55,y,50,16); } catch(e){} }
+            else { doc.setFontSize(10).setFont(undefined,'bold').setTextColor(0); doc.text('GROUP TECH SOLUTIONS UK',mr,y+5,{align:'right'}); }
+
+            const certTypeLabel = document.getElementById('certType').value === 'commercial' ? 'Commercial' : 'Domestic';
+            doc.setFillColor(15,52,96); doc.roundedRect(ml,y,60,7,1,1,'F');
+            doc.setTextColor(255,255,255).setFontSize(7).setFont(undefined,'bold');
+            doc.text(`FAC — ${certTypeLabel.toUpperCase()} FIRE ALARM CERTIFICATE`,ml+3,y+4.5);
+            doc.setTextColor(230,57,70).setFontSize(17).setFont(undefined,'bold');
+            doc.text('FIRE ALARM CERTIFICATE',ml,y+14);
+            doc.setTextColor(15,52,96).setFontSize(7).setFont(undefined,'normal');
+            doc.text(`${certTypeLabel} Property — BS 5839 In-Service Inspection & Maintenance`,ml,y+19);
+            y += 23;
+
+            const certNum  = gv('certNumber');
+            const certDate = fmtDate(gv('certDate'));
+            doc.setFillColor(248,249,250); doc.setDrawColor(230,57,70);
+            doc.rect(ml,y,cw,7,'FD');
+            doc.setTextColor(0).setFontSize(8).setFont(undefined,'bold');
+            doc.text(`Cert No: ${certNum}   |   Date: ${certDate}   |   Inspector: ${gv('inspectorName')} / ${gv('inspectorCompany')}   |   Contractor: ${gv('tradingTitle')}`,ml+3,y+4.8);
+            y += 10;
+
+            function secHdr(title) {
+                doc.setFillColor(230,57,70); doc.roundedRect(ml,y,cw,6,1,1,'F');
+                doc.setTextColor(255).setFontSize(8).setFont(undefined,'bold');
+                doc.text(title.toUpperCase(),ml+3,y+4.2);
+                y += 8; doc.setTextColor(0).setFont(undefined,'normal');
+            }
+
+            function row2(lbl1, val1, lbl2, val2) {
+                const colW = cw/2;
+                doc.setFontSize(7).setFont(undefined,'normal').setTextColor(80,80,80);
+                doc.text(lbl1+':',ml+2,y);
+                doc.setFont(undefined,'bold').setTextColor(0);
+                doc.text(String(val1||'—'),ml+28,y,{maxWidth:colW-32});
+                if (lbl2 !== undefined) {
+                    doc.setFont(undefined,'normal').setTextColor(80,80,80);
+                    doc.text(lbl2+':',ml+colW+4,y);
+                    doc.setFont(undefined,'bold').setTextColor(0);
+                    doc.text(String(val2||'—'),ml+colW+30,y,{maxWidth:colW-34});
+                }
+                y += 5.5;
+            }
+
+            function drawBox(rows, xBase, width) {
+                const bh = rows.length * 5.2 + 8;
+                doc.setFillColor(248,248,253).setDrawColor(192,192,224);
+                doc.rect(xBase,y,width,bh,'FD');
+                rows.forEach((r,i) => {
+                    const ry = y+6+i*5.2;
+                    doc.setFontSize(7).setFont(undefined,'normal').setTextColor(100);
+                    doc.text(r[0]+':',xBase+2,ry);
+                    doc.setFont(undefined,'bold').setTextColor(0);
+                    const lines = doc.splitTextToSize(String(r[1]||''),width-32);
+                    doc.text(lines,xBase+26,ry);
+                });
+                return bh;
+            }
+
+            // PROPERTY
+            secHdr('Property & Client');
+            const propH = drawBox([
+                ['Client', gv('clientName')],
+                ['Address', gv('installAddress')+(gv('postcode')?' '+gv('postcode'):'')],
+                ['Property Type', gv('propertyType')],
+                ['Usage', getSelectedUsages().join(', ')||'—'],
+                ['UPRN', gv('uprn')||'—']
+            ], ml, cw);
+            y += propH + 4;
+
+            // INSPECTOR + CONTRACTOR
+            if (y > 220) { doc.addPage(); y=14; }
+            secHdr('Inspector & Contractor');
+            const colW = cw/2-1;
+            const inspRows = [['Name',gv('inspectorName')],['Company',gv('inspectorCompany')],['Address',gv('inspectorAddress')+(gv('inspectorPostcode')?' '+gv('inspectorPostcode'):'')],['Cert',gv('certification')+(gv('certificationNumber')?' — '+gv('certificationNumber'):'')],['Inspected',fmtDate(gv('inspectionDate'))],['Next Due',fmtDate(gv('nextInspectionDateAuto'))]].filter(r=>r[1]);
+            const ctRows  = [['Name',gv('contractorPersonName')],['Company',gv('tradingTitle')],['Address',gv('companyAddress')+(gv('companyPostcode')?' '+gv('companyPostcode'):'')],['Co. Reg',gv('companyReg')],['VAT',gv('vatNumber')],['Scheme',gv('schemeReg')]].filter(r=>r[1]);
+            const sigH = 16;
+            const bh2 = Math.max(inspRows.length,ctRows.length)*5.2+8+sigH+4;
+            const bTop = y;
+            doc.setFillColor(248,248,253).setDrawColor(192,192,224);
+            doc.rect(ml,bTop,colW,bh2,'FD'); doc.rect(ml+colW+2,bTop,colW,bh2,'FD');
+            doc.setFillColor(230,57,70); doc.rect(ml,bTop,colW,5,'F'); doc.rect(ml+colW+2,bTop,colW,5,'F');
+            doc.setTextColor(255).setFontSize(7).setFont(undefined,'bold');
+            doc.text('INSPECTOR',ml+2,bTop+3.5); doc.text('CONTRACTOR',ml+colW+4,bTop+3.5);
+            doc.setTextColor(0);
+            inspRows.forEach((r,i) => { const ry=bTop+9+i*5.2; doc.setFontSize(7).setFont(undefined,'normal').setTextColor(100); doc.text(r[0]+':',ml+2,ry); doc.setFont(undefined,'bold').setTextColor(0); doc.text(String(r[1]),ml+24,ry,{maxWidth:colW-28}); });
+            ctRows.forEach((r,i)  => { const ry=bTop+9+i*5.2; doc.setFontSize(7).setFont(undefined,'normal').setTextColor(100); doc.text(r[0]+':',ml+colW+4,ry); doc.setFont(undefined,'bold').setTextColor(0); doc.text(String(r[1]),ml+colW+28,ry,{maxWidth:colW-32}); });
+            const sigY = bTop+bh2-sigH-2;
+            doc.setFontSize(7).setFont(undefined,'normal').setTextColor(100);
+            doc.text('Signature:',ml+2,sigY); doc.text('Signature:',ml+colW+4,sigY);
+            if (signatures.inspector) { try { doc.addImage(signatures.inspector,'PNG',ml+2,sigY+2,45,12); } catch(e){} } else { doc.setFont(undefined,'italic').setTextColor(170); doc.text('No signature',ml+2,sigY+8); }
+            if (signatures.contractor){ try { doc.addImage(signatures.contractor,'PNG',ml+colW+4,sigY+2,45,12); } catch(e){} } else { doc.setFont(undefined,'italic').setTextColor(170); doc.text('No signature',ml+colW+4,sigY+8); }
+            y = bTop+bh2+5;
+
+            // SYSTEM
+            if (y>240){doc.addPage();y=14;}
+            secHdr('System Details');
+            row2('Grade/Type',gv('systemGrade'),'Category',gv('systemCategory'));
+            row2('Install Date',fmtDate(gv('installationDate')),'Last Service',fmtDate(gv('lastServiceDate')));
+            row2('Interconnection',gv('interconnection'),'Floors/Zones',gv('numFloors'));
+            y+=2;
+
+            // DEVICE SUMMARY
+            if (y>240){doc.addPage();y=14;}
+            secHdr('Device Summary');
+            row2('Smoke',gv('smokeCount'),'Heat',gv('heatCount'));
+            row2('CO',gv('coCount'),'Multi-sensor',gv('multiCount'));
+            row2('Call Points',gv('callPointCount'),'Sounders',gv('sounderCount'));
+            row2('Sounder/Det',gv('sounderDetectorCount'),'TOTAL',gv('totalDeviceCount'));
+            y+=2;
+
+            // DEVICE TABLE
+            const devData = Array.from(document.querySelectorAll('#deviceTableBody tr')).map((r,i)=>{
+                const cells=r.querySelectorAll('td');
+                return [i+1,cells[0]?.querySelector('input')?.value||'',cells[1]?.querySelector('input')?.value||'',cells[2]?.querySelector('input')?.value||'',cells[3]?.querySelector('input')?.value||''];
+            });
+            if (devData.length) {
+                if (y>220){doc.addPage();y=14;}
+                secHdr('Device Details');
+                doc.autoTable({startY:y,head:[['#','Type','Make','Model','Location']],body:devData,styles:{fontSize:7,cellPadding:2},headStyles:{fillColor:[240,240,240],textColor:0,fontStyle:'bold'},margin:{left:ml,right:14},theme:'grid'});
+                y=doc.lastAutoTable.finalY+4;
+            }
+
+            // STATUS & TESTS
+            if (y>210){doc.addPage();y=14;}
+            secHdr('System Status & Test Results');
+            row2('Overall Condition',gv('overallCondition'),'Power Supply',gv('powerSupply'));
+            row2('Battery',gv('batteryCondition'),'Wiring',gv('wiringCondition'));
+            row2('Alarm Test',gv('alarmTest'),'Battery Test',gv('batteryTest'));
+            row2('Det. Sensitivity',gv('detectorSensitivity'),'Call Points',gv('manualCallPoints'));
+            row2('Interconnection',gv('interconnectionTest'),'Sounder',gv('sounderTest'));
+            y+=2;
+
+            // MAINTENANCE
+            if (y>240){doc.addPage();y=14;}
+            secHdr('Maintenance Actions');
+            row2('Batteries Replaced',gv('batteriesReplaced'),'Detectors Cleaned',gv('detectorsCleaned'));
+            row2('System Serviced',gv('systemServiced'),'Detectors Replaced',gv('detectorsReplaced'));
+            y+=2;
+
+            // COMPLIANCE
+            if (y>230){doc.addPage();y=14;}
+            secHdr('Compliance & Result');
+            row2('Urgent Action',gv('urgentAction'),'BS 5839 Compliant',gv('bsCompliant'));
+            row2('Cert Issued',gv('certIssued'),'Overall Result',gv('overallResult'));
+            const defects=gv('defectsFound'), recoms=gv('recommendations'), obs=gv('observations');
+            if (defects){y+=2;doc.setFontSize(8).setFont(undefined,'bold').setTextColor(230,57,70);doc.text('Defects Found:',ml,y);y+=4;doc.setFont(undefined,'normal').setTextColor(0);const dl=doc.splitTextToSize(defects,cw);doc.text(dl,ml,y);y+=dl.length*4+3;}
+            if (recoms){doc.setFontSize(8).setFont(undefined,'bold').setTextColor(15,52,96);doc.text('Recommendations:',ml,y);y+=4;doc.setFont(undefined,'normal').setTextColor(0);const rl=doc.splitTextToSize(recoms,cw);doc.text(rl,ml,y);y+=rl.length*4+3;}
+            if (obs){if(y>230){doc.addPage();y=14;}secHdr('Observations');doc.setFontSize(7.5).setFont(undefined,'normal').setTextColor(0);const ol=doc.splitTextToSize(obs,cw);doc.text(ol,ml,y);y+=ol.length*4+3;}
+
+            const obsData=Array.from(document.querySelectorAll('#observationTableBody tr')).map(r=>{const cells=r.querySelectorAll('td');return[cells[0]?.querySelector('input')?.value||'',cells[1]?.querySelector('input')?.value||'',cells[2]?.querySelector('input')?.value||'',cells[3]?.querySelector('input')?.value||''];});
+            if (obsData.length){if(y>220){doc.addPage();y=14;}secHdr('Specific Observations');doc.autoTable({startY:y,head:[['Area','Category','Detail','Priority']],body:obsData,styles:{fontSize:7,cellPadding:2},headStyles:{fillColor:[240,240,240],textColor:0,fontStyle:'bold'},margin:{left:ml,right:14},theme:'grid'});y=doc.lastAutoTable.finalY+4;}
+
+            // FOOTER
+            if(y>270){doc.addPage();y=14;}
+            doc.setDrawColor(230,57,70).setLineWidth(0.5).line(ml,y,mr,y);y+=4;
+            doc.setFontSize(7.5).setFont(undefined,'bold').setTextColor(15,52,96);
+            doc.text(gv('tradingTitle')||'Group Tech Solutions UK',ml,y);y+=4;
+            doc.setFont(undefined,'normal').setTextColor(100).setFontSize(7);
+            doc.text((gv('companyAddress')||'')+'  '+(gv('companyPostcode')||''),ml,y,{maxWidth:cw-40});y+=4;
+            doc.text(`Inspector: ${gv('inspectorName')} / ${gv('inspectorCompany')||'FRA PRO'} | Cert: ${certNum}`,ml,y,{maxWidth:cw-40});y+=4;
+            doc.text('This certificate is issued in accordance with BS 5839 for fire alarm in-service inspection.',ml,y,{maxWidth:cw-40});
+            doc.setFillColor(230,57,70);doc.roundedRect(mr-38,y-18,38,20,1,1,'F');
+            doc.setTextColor(255).setFontSize(7).setFont(undefined,'bold');
+            doc.text('FAC',mr-19,y-12,{align:'center'});doc.text(certTypeLabel.toUpperCase(),mr-19,y-8,{align:'center'});
+            doc.setFontSize(6);doc.text(certNum,mr-19,y-4,{align:'center'});doc.text(certDate,mr-19,y-1,{align:'center'});
+
+            doc.save(getPdfFilename());
+            showToast('PDF downloaded successfully','success');
+        } catch(err) {
+            console.error(err);
+            showToast('PDF error: '+err.message,'error');
+        } finally {
+            document.getElementById('genOverlay').classList.remove('show');
+        }
+    }, 100);
+}
+
+// ============================================================
+// PDF PROTECTED
+// ============================================================
+function generatePDFProtected() {
+    document.getElementById('genMsg').textContent = 'Rendering certificate...';
+    document.getElementById('genOverlay').classList.add('show');
+    document.getElementById('certificateContent').innerHTML = buildCertificateHTML();
+    setTimeout(() => {
+        const el = document.getElementById('certificateEl');
+        if (!el) { document.getElementById('genOverlay').classList.remove('show'); showToast('Error: element not found','error'); return; }
+        html2canvas(el,{scale:2.5,useCORS:true,allowTaint:true,backgroundColor:'#ffffff',logging:false})
+        .then(canvas => {
+            const imgData = canvas.toDataURL('image/jpeg',0.95);
+            const {jsPDF} = window.jspdf;
+            const doc = new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+            const pw=210,ph=297;
+            const imgH=(canvas.height*pw)/canvas.width;
+            if (imgH<=ph) { doc.addImage(imgData,'JPEG',0,0,pw,imgH); }
+            else { let yp=0; while(yp<imgH){if(yp>0)doc.addPage();doc.addImage(imgData,'JPEG',0,-yp,pw,imgH);yp+=ph;} }
+            doc.save(getPdfFilename());
+            showToast('Protected PDF downloaded','success');
+        })
+        .catch(err => { console.error(err); showToast('Render error: '+err.message,'error'); })
+        .finally(() => document.getElementById('genOverlay').classList.remove('show'));
+    }, 200);
+}
+
+// ============================================================
+// RESET
+// ============================================================
+function resetForm() {
+    if (!confirm('Reset all form data?')) return;
+    document.querySelectorAll('input:not([type=file]),textarea,select').forEach(el => {
+        if (el.hasAttribute('readonly')) return;
+        if (el.tagName==='SELECT'){el.selectedIndex=0;return;}
+        if (el.type==='checkbox'){el.checked=false;el.closest('.property-usage-item')?.classList.remove('checked');return;}
+        el.value='';
+    });
+    document.getElementById('inspectorName').value      = 'Sajid';
+    document.getElementById('inspectorCompany').value   = 'FRA PRO';
+    document.getElementById('inspectorAddress').value   = '127 Baron Road, Dagenham, Essex, United Kingdom';
+    document.getElementById('inspectorPostcode').value  = 'RM8 1TX';
+    document.getElementById('contractorPersonName').value = 'HASSAN ADAM';
+    document.getElementById('tradingTitle').value       = 'Group Tech Solutions UK';
+    document.getElementById('companyAddress').value     = 'Unit 16, Office 2, Midas Business Centre, Wantz Road, Dagenham';
+    document.getElementById('companyPostcode').value    = 'RM10 8PS';
+    signatures = {inspector:null,contractor:null,companyLogo:null};
+    ['inspectorSigArea','contractorSigArea'].forEach(id => {
+        const a=document.getElementById(id); a.classList.remove('has-image');
+        a.innerHTML='<i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p>';
+        const fid=id==='inspectorSigArea'?'inspectorSigFile':'contractorSigFile';
+        a.onclick=()=>document.getElementById(fid).click();
+    });
+    const la=document.getElementById('companyLogoArea'); la.classList.remove('has-image');
+    la.innerHTML='<i class="fas fa-cloud-upload-alt"></i><p>Upload logo</p>';
+    la.onclick=()=>document.getElementById('companyLogoFile').click();
+    document.getElementById('navLogo').innerHTML='<span style="font-size:8px;font-weight:700;color:#1a1a2e;text-align:center;line-height:1.1">GROUP<br>TECH</span>';
+    document.getElementById('deviceTableBody').innerHTML='';
+    document.getElementById('observationTableBody').innerHTML='';
+    updateDeviceCounts();
+    certNumberManual=false;
+    generateCertNumber();
+    const today=new Date().toISOString().split('T')[0];
+    document.getElementById('certDate').value=today;
+    document.getElementById('inspectionDate').value=today;
+    goToSection(0);
+    document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('completed'));
+    showToast('Form reset','info');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('load', () => {
+    generateCertNumber();
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('certDate').value = today;
+    document.getElementById('inspectionDate').value = today;
+    addDeviceRow();
+    addObservationRow();
+});
+</script>
+</body>
+</html>
