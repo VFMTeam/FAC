@@ -28,8 +28,7 @@
         .btn-preview{background:#0f3460;color:#fff}
         .btn-generate{background:linear-gradient(135deg,#e63946,#c1121f);color:#fff}
         .btn-reset{background:#6c757d;color:#fff}
-        .btn-project{background:linear-gradient(135deg,#ff9800,#f57c00);color:#fff;box-shadow:0 2px 8px rgba(255,152,0,.3)}
-        /* PM */
+        .btn-project{background:linear-gradient(135deg,#ff9800,#f57c00);color:#fff}
         .pm-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:5000;justify-content:center;align-items:center;padding:20px}
         .pm-overlay.show{display:flex}
         .pm-box{background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:92vh;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);animation:pmSlide .35s ease;display:flex;flex-direction:column}
@@ -38,7 +37,7 @@
         .pm-header h3{font-size:18px;color:#fff;display:flex;align-items:center;gap:10px}
         .pm-header h3 i{color:#e63946;font-size:20px}
         .pm-header .pm-cert-type{background:rgba(230,57,70,.2);color:#ff6b6b;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;border:1px solid rgba(230,57,70,.3)}
-        .pm-close{background:rgba(255,255,255,.15);border:none;font-size:18px;color:#fff;cursor:pointer;padding:8px 10px;border-radius:8px;transition:all .2s}
+        .pm-close{background:rgba(255,255,255,.15);border:none;font-size:18px;color:#fff;cursor:pointer;padding:8px 10px;border-radius:8px}
         .pm-close:hover{background:rgba(255,255,255,.3)}
         .pm-tabs{display:flex;border-bottom:2px solid #e9ecef;background:#f8f9fa;flex-shrink:0}
         .pm-tab{flex:1;padding:14px 10px;text-align:center;font-size:12px;font-weight:600;color:#6c757d;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:-2px}
@@ -54,7 +53,6 @@
         .pm-name-input{flex:1;padding:12px 14px;border:2px solid #dee2e6;border-radius:8px;font-size:15px;font-family:inherit;font-weight:600;color:#1a1a2e;transition:all .2s;background:#fff}
         .pm-name-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-bg)}
         .pm-type-row{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 14px;background:#fff5f5;border:1.5px solid #fcd5d8;border-radius:8px;font-size:12px;color:#9b0d0d}
-        .pm-type-row i{color:var(--primary)}
         .pm-export-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
         .pm-export-btn{padding:18px 16px;border:2px solid #dee2e6;border-radius:12px;background:#fff;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:#333;display:flex;align-items:center;gap:12px;transition:all .25s}
         .pm-export-btn:hover{border-color:var(--primary);background:#fff5f5;transform:translateY(-2px);box-shadow:0 4px 15px rgba(230,57,70,.12)}
@@ -64,27 +62,26 @@
         .pm-export-btn .text-wrap{text-align:left}
         .pm-export-btn .text-wrap small{display:block;font-size:10px;color:#999;font-weight:400;margin-top:2px}
         .pm-dropzone{border:2.5px dashed #fcd5d8;border-radius:14px;padding:35px 20px;text-align:center;cursor:pointer;transition:all .3s;background:linear-gradient(135deg,#fff8f8,#fff5f5);min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-        .pm-dropzone:hover,.pm-dropzone.dragover{border-color:var(--primary);background:#fff0f0;transform:scale(1.01)}
+        .pm-dropzone:hover,.pm-dropzone.dragover{border-color:var(--primary);background:#fff0f0}
         .pm-dropzone .drop-icon{width:56px;height:56px;background:var(--primary-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:24px}
         .pm-dropzone p{color:#495057;font-size:13px;font-weight:500}
         .pm-dropzone .accept{font-size:11px;color:#999;background:#e9ecef;padding:3px 12px;border-radius:20px}
         .qs-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
         .qs-header h4{font-size:14px;color:#1a1a2e;display:flex;align-items:center;gap:6px}
-        .qs-save-btn{padding:10px 18px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;box-shadow:0 3px 10px rgba(230,57,70,.3)}
+        .qs-save-btn{padding:10px 18px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px}
         .qs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
         .qs-slot{padding:14px 16px;border:1.5px solid #e9ecef;border-radius:10px;background:#fff;position:relative;transition:all .25s;overflow:hidden}
         .qs-slot::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#e9ecef;border-radius:10px 10px 0 0}
         .qs-slot.empty{cursor:pointer;text-align:center;color:#b0b8c0;font-size:12px;border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:90px;background:#fafbfc}
-        .qs-slot.empty:hover{border-color:var(--primary);background:#fff5f5;color:var(--primary);transform:translateY(-1px)}
+        .qs-slot.empty:hover{border-color:var(--primary);background:#fff5f5;color:var(--primary)}
         .qs-slot.empty i{font-size:20px;opacity:.5}
         .qs-slot.filled{border-color:#fcd5d8}
         .qs-slot.filled::before{background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
         .qs-slot-title{font-weight:700;color:#1a1a2e;font-size:13px;margin-bottom:3px;display:flex;align-items:center;gap:6px;word-break:break-word}
         .qs-slot-title i{color:var(--primary);font-size:11px}
-        .qs-slot-meta{font-size:10px;color:#888;margin-bottom:8px;display:flex;align-items:center;gap:4px}
-        .qs-slot-meta i{font-size:9px;color:#bbb}
+        .qs-slot-meta{font-size:10px;color:#888;margin-bottom:8px}
         .qs-slot-actions{display:flex;gap:5px}
-        .qs-btn{padding:6px 11px;border:none;border-radius:6px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:600;display:flex;align-items:center;gap:4px;transition:all .2s}
+        .qs-btn{padding:6px 11px;border:none;border-radius:6px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:600;display:flex;align-items:center;gap:4px}
         .qs-btn-load{background:#1a1a2e;color:#fff}
         .qs-btn-del{background:#fff;color:#dc3545;border:1px solid #dc3545}
         .qs-btn-del:hover{background:#dc3545;color:#fff}
@@ -98,7 +95,6 @@
         .autosave-card .auto-actions{display:flex;gap:6px}
         .no-autosave{text-align:center;padding:20px;color:#ccc;font-size:13px}
         .no-autosave i{font-size:24px;display:block;margin-bottom:6px}
-        /* SIDEBAR */
         .main-container{display:flex;min-height:calc(100vh - 60px)}
         .sidebar{width:240px;background:#1a1a2e;padding:15px 0;overflow-y:auto;height:calc(100vh - 60px);position:sticky;top:60px;flex-shrink:0}
         .sidebar-section-title{color:#8a8fa8;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;padding:8px 20px}
@@ -109,7 +105,6 @@
         .sidebar-item.completed .step-num{background:#28a745;color:#fff}
         .sidebar-item.completed .step-num::after{content:"✓"}
         .sidebar-item.completed .step-num span{display:none}
-        /* FORM */
         .form-area{flex:1;padding:20px;overflow-y:auto;min-width:0}
         .form-header{margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
         .form-header h2{font-size:20px;color:#1a1a2e}
@@ -198,7 +193,6 @@
         .preview-toolbar{position:sticky;top:0;background:#1a1a2e;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;z-index:10;gap:8px;flex-wrap:wrap}
         .preview-toolbar-title{color:#fff;font-size:14px;font-weight:500}
         .preview-toolbar-actions{display:flex;gap:6px}
-        /* CERT */
         .fac-cert{background:#fff;font-family:Arial,Helvetica,sans-serif;color:#000;font-size:11px;padding:28px 32px}
         .fac-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:15px;border-bottom:3px solid #e63946;padding-bottom:12px}
         .fac-title h1{font-size:20px;font-weight:900;color:#e63946;line-height:1.2}
@@ -290,7 +284,6 @@
     </div>
 </div>
 
-<!-- NAVBAR -->
 <nav class="navbar">
     <div class="logo"><div class="logo-icon" id="navLogo"><span style="font-size:7px;font-weight:700;color:#1a1a2e;text-align:center;line-height:1.2">GROUP<br>TECH</span></div><div class="logo-text">Group Tech <span>Solutions</span> — FAC</div></div>
     <div class="nav-actions">
@@ -345,14 +338,22 @@
             <div class="form-card">
                 <div class="form-card-title"><i class="fas fa-file-alt"></i> Certificate Reference</div>
                 <div class="form-grid">
-                    <div class="form-group"><label>Certificate Number</label><input type="text" id="certNumber" readonly><div class="cert-number-tools"><select id="certNumberMode" onchange="toggleCertMode()"><option value="auto">Auto</option><option value="manual">Manual</option></select><button type="button" class="btn-mini" onclick="genCertNum()"><i class="fas fa-sync-alt"></i> New</button></div><div class="cert-num-info" id="certNumInfo"><i class="fas fa-magic"></i> Auto-generated</div></div>
+                    <div class="form-group">
+                        <label>Certificate Number</label>
+                        <input type="text" id="certNumber" readonly>
+                        <div class="cert-number-tools">
+                            <select id="certNumberMode" onchange="toggleCertMode()"><option value="auto">Auto</option><option value="manual">Manual</option></select>
+                            <button type="button" class="btn-mini" onclick="genCertNum()"><i class="fas fa-sync-alt"></i> New</button>
+                        </div>
+                        <div class="cert-num-info" id="certNumInfo"><i class="fas fa-magic"></i> Auto-generated from postcode</div>
+                    </div>
                     <div class="form-group"><label>Certificate Date <span class="req">*</span></label><input type="date" id="certDate" onchange="autoCalcNext()"></div>
                 </div>
             </div>
             <div class="form-navigation"><button class="nav-prev" disabled><i class="fas fa-arrow-left"></i></button><div class="progress-info">1/11</div><button class="nav-next" onclick="goNext()">Next <i class="fas fa-arrow-right"></i></button></div>
         </div>
 
-        <!-- SEC 1: INSPECTOR (Sajid / FRA PRO) — NO inspectionDate -->
+        <!-- SEC 1: INSPECTOR -->
         <div class="form-section" id="sec-1">
             <div class="form-header"><div><h2><i class="fas fa-user-shield" style="color:var(--primary)"></i> Inspector</h2></div><div class="step-indicator">2/11</div></div>
             <div class="form-card">
@@ -366,7 +367,12 @@
                     <div class="form-group"><label>Cert No.</label><input type="text" id="certificationNumber"></div>
                     <div class="form-group full-width"><label>Inspector Address</label><textarea id="inspectorAddress" rows="2">127 Baron Road, Dagenham, Essex, United Kingdom</textarea></div>
                     <div class="form-group"><label>Postcode</label><input type="text" id="inspectorPostcode" value="RM8 1TX"></div>
-                    <div class="form-group full-width"><label><i class="fas fa-signature" style="color:var(--primary)"></i> Inspector Signature</label><div class="sig-area" id="inspectorSigArea" onclick="document.getElementById('inspectorSigFile').click()"><i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p></div><input type="file" id="inspectorSigFile" class="hidden-file" accept="image/*" onchange="uploadImg(event,'inspector')"><div class="auto-badge" id="inspSigBadge" style="display:none"><i class="fas fa-check-circle"></i> Auto-loaded from GitHub</div></div>
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-signature" style="color:var(--primary)"></i> Inspector Signature</label>
+                        <div class="sig-area" id="inspectorSigArea" onclick="document.getElementById('inspectorSigFile').click()"><i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p></div>
+                        <input type="file" id="inspectorSigFile" class="hidden-file" accept="image/*" onchange="uploadImg(event,'inspector')">
+                        <div class="auto-badge" id="inspSigBadge" style="display:none"><i class="fas fa-check-circle"></i> Auto-loaded from GitHub</div>
+                    </div>
                 </div>
                 <div style="background:#e3f2fd;border-left:4px solid #2196f3;padding:12px 15px;border-radius:5px;margin-top:16px;font-size:12px;color:#0d47a1"><strong>RECOMMENDATION:</strong> I RECOMMEND the system is inspected after:</div>
                 <div class="form-grid" style="margin-top:12px">
@@ -390,27 +396,39 @@
                     <div class="form-group full-width"><label>Address</label><textarea id="companyAddress" rows="2">Unit 16, Office 2, Midas Business Centre, Wantz Road, Dagenham</textarea></div>
                     <div class="form-group"><label>Postcode</label><input type="text" id="companyPostcode" value="RM10 8PS"></div>
                     <div class="form-group"><label>Scheme Reg.</label><input type="text" id="schemeReg"></div>
-                    <div class="form-group full-width"><label><i class="fas fa-signature" style="color:var(--primary)"></i> Contractor Signature</label><div class="sig-area" id="contractorSigArea" onclick="document.getElementById('contractorSigFile').click()"><i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p></div><input type="file" id="contractorSigFile" class="hidden-file" accept="image/*" onchange="uploadImg(event,'contractor')"><div class="auto-badge" id="ctSigBadge" style="display:none"><i class="fas fa-check-circle"></i> Auto-loaded from GitHub</div></div>
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-signature" style="color:var(--primary)"></i> Contractor Signature</label>
+                        <div class="sig-area" id="contractorSigArea" onclick="document.getElementById('contractorSigFile').click()"><i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p></div>
+                        <input type="file" id="contractorSigFile" class="hidden-file" accept="image/*" onchange="uploadImg(event,'contractor')">
+                        <div class="auto-badge" id="ctSigBadge" style="display:none"><i class="fas fa-check-circle"></i> Auto-loaded from GitHub</div>
+                    </div>
                 </div>
             </div>
             <div class="form-navigation"><button class="nav-prev" onclick="goPrev()"><i class="fas fa-arrow-left"></i> Back</button><div class="progress-info">3/11</div><button class="nav-next" onclick="goNext()">Next <i class="fas fa-arrow-right"></i></button></div>
         </div>
 
-        <!-- SEC 3-10: System, Devices, Status, Tests, Maintenance, Compliance, Observations, Logo -->
+        <!-- SEC 3: SYSTEM -->
         <div class="form-section" id="sec-3"><div class="form-header"><div><h2><i class="fas fa-cogs" style="color:var(--primary)"></i> System</h2></div><div class="step-indicator">4/11</div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-fire-extinguisher"></i> Fire Alarm System</div><div class="form-grid"><div class="form-group"><label>Grade/Type</label><select id="systemGrade"><option value="">— Select —</option><option>Grade A</option><option>Grade B</option><option>Grade C</option><option>Grade D1</option><option>Grade D2</option><option>Conventional</option><option>Addressable</option><option>Wireless</option></select></div><div class="form-group"><label>Category</label><select id="systemCategory"><option value="">— Select —</option><option>LD1</option><option>LD2</option><option>LD3</option><option>PD1</option><option>PD2</option><option>Category L1</option><option>Category L2</option><option>Category M</option></select></div><div class="form-group"><label>Installation Date</label><input type="date" id="installationDate"></div><div class="form-group"><label>Last Service</label><input type="date" id="lastServiceDate"></div><div class="form-group"><label>Interconnection</label><select id="interconnection"><option value="">— Select —</option><option>Hardwired</option><option>RF</option><option>Hardwired + RF</option><option>Standalone</option></select></div><div class="form-group"><label>Floors/Zones</label><input type="number" id="numFloors" min="1"></div></div></div><div class="form-navigation"><button class="nav-prev" onclick="goPrev()"><i class="fas fa-arrow-left"></i> Back</button><div class="progress-info">4/11</div><button class="nav-next" onclick="goNext()">Next <i class="fas fa-arrow-right"></i></button></div></div>
 
+        <!-- SEC 4: DEVICES -->
         <div class="form-section" id="sec-4"><div class="form-header"><div><h2><i class="fas fa-broadcast-tower" style="color:var(--primary)"></i> Devices</h2></div><div class="step-indicator">5/11</div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-calculator"></i> Device Summary <span class="auto-lbl">(auto)</span></div><div class="auto-count-banner"><i class="fas fa-magic"></i> Auto-counted from device table.</div><div class="form-grid three"><div class="form-group"><label>Smoke</label><input type="number" id="smokeCount" value="0" readonly style="font-weight:700;text-align:center"></div><div class="form-group"><label>Heat</label><input type="number" id="heatCount" value="0" readonly style="font-weight:700;text-align:center"></div><div class="form-group"><label>CO</label><input type="number" id="coCount" value="0" readonly style="font-weight:700;text-align:center"></div><div class="form-group"><label>Multi-sensor</label><input type="number" id="multiCount" value="0" readonly style="font-weight:700;text-align:center"></div><div class="form-group"><label>Call Points</label><input type="number" id="callPointCount" value="0" readonly style="font-weight:700;text-align:center"></div><div class="form-group"><label>Sounders</label><input type="number" id="sounderCount" value="0" readonly style="font-weight:700;text-align:center"></div><div class="form-group"><label>Sounder Built-in</label><input type="number" id="sounderDetCount" value="0" readonly style="font-weight:700;text-align:center"></div><div class="form-group"><label><strong>Total</strong></label><input type="number" id="totalDevCount" value="0" readonly style="font-size:16px;font-weight:900;color:var(--primary);text-align:center;background:#fff5f5!important;border-color:var(--primary)"></div></div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-list-alt"></i> Device Details</div><div class="table-scroll"><table class="dynamic-table"><thead><tr><th>Type</th><th>Make</th><th>Model</th><th>Location</th><th></th></tr></thead><tbody id="deviceBody"></tbody></table></div><button class="btn-add-row" onclick="addDevRow()"><i class="fas fa-plus-circle"></i> Add Device</button></div><div class="form-navigation"><button class="nav-prev" onclick="goPrev()"><i class="fas fa-arrow-left"></i> Back</button><div class="progress-info">5/11</div><button class="nav-next" onclick="goNext()">Next <i class="fas fa-arrow-right"></i></button></div></div>
 
+        <!-- SEC 5: STATUS -->
         <div class="form-section" id="sec-5"><div class="form-header"><div><h2><i class="fas fa-heartbeat" style="color:var(--primary)"></i> Status</h2></div><div class="step-indicator">6/11</div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-check-circle"></i> Status</div><div class="form-grid"><div class="form-group"><label>Overall Condition</label><select id="overallCondition"><option value="">Select</option><option>Good</option><option>Satisfactory</option><option>Poor</option><option>Unsatisfactory</option></select></div><div class="form-group"><label>Power Supply</label><select id="powerSupply"><option value="">Select</option><option>Mains Powered</option><option>Battery Powered</option><option>Mains + Battery</option><option>Faulty</option></select></div><div class="form-group"><label>Battery</label><select id="batteryCondition"><option value="">Select</option><option>Good</option><option>Low</option><option>Replaced</option><option>N/A</option></select></div><div class="form-group"><label>Wiring</label><select id="wiringCondition"><option value="">Select</option><option>Good</option><option>Satisfactory</option><option>Poor</option><option>N/A</option></select></div></div></div><div class="form-navigation"><button class="nav-prev" onclick="goPrev()"><i class="fas fa-arrow-left"></i> Back</button><div class="progress-info">6/11</div><button class="nav-next" onclick="goNext()">Next <i class="fas fa-arrow-right"></i></button></div></div>
 
+        <!-- SEC 6: TESTS -->
         <div class="form-section" id="sec-6"><div class="form-header"><div><h2><i class="fas fa-clipboard-check" style="color:var(--primary)"></i> Tests</h2></div><div class="step-indicator">7/11</div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-vial"></i> Test Results</div><div class="form-grid"><div class="form-group"><label>Alarm Test</label><select id="alarmTest"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div><div class="form-group"><label>Battery Test</label><select id="batteryTest"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div><div class="form-group"><label>Detector Sensitivity</label><select id="detectorSensitivity"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div><div class="form-group"><label>Manual Call Points</label><select id="manualCallPoints"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div><div class="form-group"><label>Interconnection</label><select id="interconnectionTest"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div><div class="form-group"><label>Sounder Test</label><select id="sounderTest"><option value="">Select</option><option>Pass</option><option>Fail</option><option>N/A</option></select></div></div></div><div class="form-navigation"><button class="nav-prev" onclick="goPrev()"><i class="fas fa-arrow-left"></i> Back</button><div class="progress-info">7/11</div><button class="nav-next" onclick="goNext()">Next <i class="fas fa-arrow-right"></i></button></div></div>
 
+        <!-- SEC 7: MAINTENANCE -->
         <div class="form-section" id="sec-7"><div class="form-header"><div><h2><i class="fas fa-tools" style="color:var(--primary)"></i> Maintenance</h2></div><div class="step-indicator">8/11</div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-wrench"></i> Maintenance</div><div class="form-grid"><div class="form-group"><label>Batteries Replaced</label><select id="batteriesReplaced"><option value="">Select</option><option>Yes</option><option>No</option><option>N/A</option></select></div><div class="form-group"><label>Detectors Cleaned</label><select id="detectorsCleaned"><option value="">Select</option><option>Yes</option><option>No</option><option>N/A</option></select></div><div class="form-group"><label>System Serviced</label><select id="systemServiced"><option value="">Select</option><option>Yes</option><option>No</option><option>N/A</option></select></div><div class="form-group"><label>Detectors Replaced</label><select id="detectorsReplaced"><option value="">Select</option><option>Yes</option><option>No</option><option>N/A</option></select></div></div></div><div class="form-navigation"><button class="nav-prev" onclick="goPrev()"><i class="fas fa-arrow-left"></i> Back</button><div class="progress-info">8/11</div><button class="nav-next" onclick="goNext()">Next <i class="fas fa-arrow-right"></i></button></div></div>
 
+        <!-- SEC 8: COMPLIANCE -->
         <div class="form-section" id="sec-8"><div class="form-header"><div><h2><i class="fas fa-certificate" style="color:var(--primary)"></i> Compliance</h2></div><div class="step-indicator">9/11</div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-shield-alt"></i> Compliance</div><div class="form-grid"><div class="form-group"><label>Urgent Action</label><select id="urgentAction"><option value="">Select</option><option>No</option><option>Yes</option></select></div><div class="form-group"><label>BS 5839 Compliant</label><select id="bsCompliant"><option value="">Select</option><option>Yes</option><option>No</option><option>Partial</option></select></div><div class="form-group"><label>Certificate Issued</label><select id="certIssued"><option value="">Select</option><option>Yes</option><option>No</option></select></div><div class="form-group"><label>Overall Result</label><select id="overallResult"><option value="">Select</option><option>Satisfactory</option><option>Unsatisfactory</option></select></div></div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-exclamation-triangle"></i> Defects &amp; Recommendations</div><div class="form-grid single"><div class="form-group"><label>Defects Found</label><textarea id="defectsFound" rows="3"></textarea></div><div class="form-group"><label>Recommendations</label><textarea id="recommendations" rows="3"></textarea></div></div></div><div class="form-navigation"><button class="nav-prev" onclick="goPrev()"><i class="fas fa-arrow-left"></i> Back</button><div class="progress-info">9/11</div><button class="nav-next" onclick="goNext()">Next <i class="fas fa-arrow-right"></i></button></div></div>
 
+        <!-- SEC 9: OBSERVATIONS -->
         <div class="form-section" id="sec-9"><div class="form-header"><div><h2><i class="fas fa-eye" style="color:var(--primary)"></i> Observations</h2></div><div class="step-indicator">10/11</div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-clipboard"></i> General Observations</div><div class="form-group"><textarea id="observations" rows="4"></textarea></div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-exclamation-circle"></i> Specific Observations</div><div id="obsContainer"></div><button class="btn-add-row" onclick="addObs()"><i class="fas fa-plus-circle"></i> Add Observation</button></div><div class="form-navigation"><button class="nav-prev" onclick="goPrev()"><i class="fas fa-arrow-left"></i> Back</button><div class="progress-info">10/11</div><button class="nav-next" onclick="goNext()">Next <i class="fas fa-arrow-right"></i></button></div></div>
 
+        <!-- SEC 10: LOGO -->
         <div class="form-section" id="sec-10"><div class="form-header"><div><h2><i class="fas fa-image" style="color:var(--primary)"></i> Logo</h2></div><div class="step-indicator">11/11</div></div><div class="form-card"><div class="form-card-title"><i class="fas fa-image"></i> Company Logo</div><div class="form-group"><label>Logo</label><div class="logo-upload-area" id="logoArea" onclick="document.getElementById('logoFile').click()"><i class="fas fa-cloud-upload-alt"></i><p>Upload logo</p></div><input type="file" id="logoFile" class="hidden-file" accept="image/*" onchange="uploadImg(event,'logo')"><div class="auto-badge" id="logoBadge" style="display:none"><i class="fas fa-check-circle"></i> Auto-loaded from GitHub</div></div></div><div class="form-navigation"><button class="nav-prev" onclick="goPrev()"><i class="fas fa-arrow-left"></i> Back</button><div class="progress-info">11/11</div><button class="nav-next nav-finish" onclick="showPreview()"><i class="fas fa-check-circle"></i> Finish &amp; Preview</button></div></div>
 
     </main>
@@ -421,259 +439,167 @@
 <div class="toast" id="toast"><i class="fas fa-check-circle" id="toastIcon"></i><span id="toastMsg"></span></div>
 <div class="fixed-dropdown" id="fixedDrop"></div>
 
+</script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
 <script>
-// ============================================================
-// GITHUB DEFAULT IMAGES — UPDATED URLs
-// ============================================================
 var DEFAULT_IMAGES={
     logo:'https://raw.githubusercontent.com/VFMTeam/PAT-for-Me/main/cl.jpeg',
     sig:'https://raw.githubusercontent.com/VFMTeam/PAT-for-Me/main/sajid.png',
     contractorSig:'https://raw.githubusercontent.com/VFMTeam/PAT-for-Me/main/sh.jpeg'
 };
 
-// ============================================================
-let currentSection=0;const totalSections=11;
-let images={inspector:null,contractor:null,logo:null};
-let autosaveTimer=null,certModeManual=false,obsCounter=0;
-const MAX_QS=20;
-const gv=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
-const fmtDate=d=>{if(!d)return'';try{return new Date(d).toLocaleDateString('en-GB')}catch(e){return d}};
-const deviceTypes=['Smoke Detector','Heat Detector','CO Detector','Multi-Sensor','Manual Call Point','Sounder','Sounder Detector','Control Panel','Other'];
-const deviceMakes=['Aico','Hochiki','Apollo','System Sensor','Kidde','Ei Electronics','Hyfire','Nittan','C-TEC','Other'];
-const FIELDS=['certNumber','certDate','clientName','propertyType','installAddress','postcode','uprn','inspectorName','inspectorCompany','inspectorId','certification','certificationNumber','inspectorAddress','inspectorPostcode','nextInspMonths','nextInspDate','contractorPersonName','tradingTitle','companyReg','vatNumber','companyAddress','companyPostcode','schemeReg','systemGrade','systemCategory','installationDate','lastServiceDate','interconnection','numFloors','overallCondition','powerSupply','batteryCondition','wiringCondition','alarmTest','batteryTest','detectorSensitivity','manualCallPoints','interconnectionTest','sounderTest','batteriesReplaced','detectorsCleaned','systemServiced','detectorsReplaced','urgentAction','bsCompliant','certIssued','overallResult','defectsFound','recommendations','observations'];
+var currentSection=0,totalSections=11;
+var images={inspector:null,contractor:null,logo:null};
+var autosaveTimer=null,certModeManual=false,obsCounter=0;
+var MAX_QS=20;
 
-// ============================================================
-// GITHUB LOADER
-// ============================================================
-function loadGH(){
-    loadGHImg(DEFAULT_IMAGES.logo,'logo');
-    loadGHImg(DEFAULT_IMAGES.contractorSig,'contractor');
-    loadGHImg(DEFAULT_IMAGES.sig,'inspector');
-}
-function loadGHImg(url,key){
-    const img=new Image();img.crossOrigin='anonymous';
-    img.onload=function(){const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);try{const d=c.toDataURL('image/png');images[key]=d;applyGH(key,d);}catch(e){console.warn('CORS:',key);}};
-    img.onerror=()=>console.warn('Not found:',key);
-    img.src=url+'?t='+Date.now();
-}
-function applyGH(key,src){
-    if(key==='logo'){const a=document.getElementById('logoArea');a.innerHTML=`<img src="${src}" class="logo-preview"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById('logoFile').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg('logo');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>`;a.classList.add('has-image','auto-loaded');a.onclick=null;document.getElementById('logoBadge').style.display='inline-flex';document.getElementById('navLogo').innerHTML=`<img src="${src}" style="max-width:100%;max-height:100%;object-fit:contain">`;}
-    else if(key==='inspector'){const a=document.getElementById('inspectorSigArea');a.innerHTML=`<img src="${src}" class="sig-preview-sm"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById('inspectorSigFile').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg('inspector');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>`;a.classList.add('has-image','auto-loaded');a.onclick=null;document.getElementById('inspSigBadge').style.display='inline-flex';}
-    else if(key==='contractor'){const a=document.getElementById('contractorSigArea');a.innerHTML=`<img src="${src}" class="sig-preview-sm"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById('contractorSigFile').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg('contractor');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>`;a.classList.add('has-image','auto-loaded');a.onclick=null;document.getElementById('ctSigBadge').style.display='inline-flex';}
+var gv=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
+var fmtDate=function(d){if(!d)return'';try{return new Date(d).toLocaleDateString('en-GB');}catch(e){return d;}};
+var deviceTypes=['Smoke Detector','Heat Detector','CO Detector','Multi-Sensor','Manual Call Point','Sounder','Sounder Detector','Control Panel','Other'];
+var deviceMakes=['Aico','Hochiki','Apollo','System Sensor','Kidde','Ei Electronics','Hyfire','Nittan','C-TEC','Other'];
+var FIELDS=['certNumber','certDate','clientName','propertyType','installAddress','postcode','uprn','inspectorName','inspectorCompany','inspectorId','certification','certificationNumber','inspectorAddress','inspectorPostcode','nextInspMonths','nextInspDate','contractorPersonName','tradingTitle','companyReg','vatNumber','companyAddress','companyPostcode','schemeReg','systemGrade','systemCategory','installationDate','lastServiceDate','interconnection','numFloors','overallCondition','powerSupply','batteryCondition','wiringCondition','alarmTest','batteryTest','detectorSensitivity','manualCallPoints','interconnectionTest','sounderTest','batteriesReplaced','detectorsCleaned','systemServiced','detectorsReplaced','urgentAction','bsCompliant','certIssued','overallResult','defectsFound','recommendations','observations'];
+
+function genCertNum(){
+    var pc=(gv('postcode')||'').replace(/\s+/g,'').toUpperCase();
+    var d=gv('certDate')||new Date().toISOString().split('T')[0];
+    var parts=d.split('-');
+    var dateStr=parts[2]+parts[1]+parts[0].slice(-2);
+    var rnd=Math.floor(1000+Math.random()*9000);
+    var num;
+    if(pc){
+        num=pc+'-FAC-'+dateStr+'-'+rnd;
+    }else{
+        num='FAC-'+dateStr+'-'+rnd;
+    }
+    document.getElementById('certNumber').value=num;
+    document.getElementById('certNumber').readOnly=true;
+    document.getElementById('certNumber').classList.remove('manual-cert');
+    certModeManual=false;
+    document.getElementById('certNumberMode').value='auto';
+    document.getElementById('certNumInfo').innerHTML='<i class="fas fa-magic"></i> Auto-generated';
+    document.getElementById('certNumInfo').className='cert-num-info';
 }
 
-// ============================================================
-// CERT NUMBER — uses certDate, NOT inspectionDate
-// ============================================================
+function getPdfFn(){
+    return(gv('certNumber')||'FAC-CERT')+'.pdf';
+}
+
 function onPostcodeInput(){if(!certModeManual)genCertNum();}
-function genCertNum(){const pc=(gv('postcode')||'').replace(/\s+/g,'').toUpperCase();const prefix=pc||'FAC';document.getElementById('certNumber').value=`FAC-${prefix}-${new Date().getFullYear().toString().slice(-2)}-${Math.floor(1000+Math.random()*9000)}`;document.getElementById('certNumber').readOnly=true;document.getElementById('certNumber').classList.remove('manual-cert');certModeManual=false;document.getElementById('certNumberMode').value='auto';document.getElementById('certNumInfo').innerHTML='<i class="fas fa-magic"></i> Auto-generated from postcode';document.getElementById('certNumInfo').className='cert-num-info';}
-function toggleCertMode(){const m=document.getElementById('certNumberMode').value;const el=document.getElementById('certNumber');if(m==='manual'){certModeManual=true;el.readOnly=false;el.classList.add('manual-cert');document.getElementById('certNumInfo').innerHTML='<i class="fas fa-edit"></i> Manual entry';document.getElementById('certNumInfo').className='cert-num-info manual-info';}else{certModeManual=false;genCertNum();}}
-function getPdfFn(){const pc=(gv('postcode')||'').trim().toUpperCase().replace(/\s+/g,'-')||'FAC';return`FAC-${pc}-${gv('certNumber')||'CERT'}.pdf`;}
 
-// Uses certDate instead of inspectionDate
-function autoCalcNext(){
-    const d=gv('certDate'),m=parseInt(gv('nextInspMonths'));
-    if(!d||!m)return;
-    const dt=new Date(d);
-    dt.setMonth(dt.getMonth()+m);
-    document.getElementById('nextInspDate').value=dt.toISOString().split('T')[0];
+function toggleCertMode(){
+    var m=document.getElementById('certNumberMode').value;
+    var el=document.getElementById('certNumber');
+    if(m==='manual'){
+        certModeManual=true;el.readOnly=false;el.classList.add('manual-cert');
+        document.getElementById('certNumInfo').innerHTML='<i class="fas fa-edit"></i> Manual entry';
+        document.getElementById('certNumInfo').className='cert-num-info manual-info';
+    }else{certModeManual=false;genCertNum();}
 }
 
-// ============================================================
+function autoCalcNext(){
+    var d=gv('certDate'),m=parseInt(gv('nextInspMonths'));
+    if(!d||!m)return;
+    var dt=new Date(d);dt.setMonth(dt.getMonth()+m);
+    document.getElementById('nextInspDate').value=dt.toISOString().split('T')[0];
+    if(!certModeManual)genCertNum();
+}
+
 function onCbChange(cb){cb.closest('.check-item').classList.toggle('checked',cb.checked);}
-function getChecked(grp){return Array.from(document.querySelectorAll(`[data-group="${grp}"]:checked`)).map(c=>c.value);}
+function getChecked(grp){return Array.from(document.querySelectorAll('[data-group="'+grp+'"]:checked')).map(function(c){return c.value;});}
 
-// ============================================================
-// DEVICE TABLE
-// ============================================================
-function addDevRow(){const t=document.getElementById('deviceBody');const tr=document.createElement('tr');tr.innerHTML=`<td><div class="td-combo"><input type="text" onfocus="openFD(this,deviceTypes)" onblur="setTimeout(closeFD,200)" onchange="updateDevCounts()"><button class="td-combo-btn" type="button" onmousedown="event.preventDefault();openFD(this.previousElementSibling,deviceTypes)">▼</button></div></td><td><div class="td-combo"><input type="text" onfocus="openFD(this,deviceMakes)" onblur="setTimeout(closeFD,200)"><button class="td-combo-btn" type="button" onmousedown="event.preventDefault();openFD(this.previousElementSibling,deviceMakes)">▼</button></div></td><td><input type="text"></td><td><input type="text"></td><td><button class="btn-remove-row" onclick="this.closest('tr').remove();updateDevCounts()"><i class="fas fa-times"></i></button></td>`;t.appendChild(tr);updateDevCounts();}
-function updateDevCounts(){const rows=document.querySelectorAll('#deviceBody tr');let s=0,h=0,co=0,m=0,cp=0,snd=0,sd=0;rows.forEach(r=>{const t=(r.querySelector('td:first-child input')?.value||'').toLowerCase();if(t.includes('smoke'))s++;else if(t.includes('heat'))h++;else if(t.includes('co')||t.includes('carbon'))co++;else if(t.includes('multi'))m++;else if(t.includes('call'))cp++;else if(t.includes('sounder det'))sd++;else if(t.includes('sounder'))snd++;});document.getElementById('smokeCount').value=s;document.getElementById('heatCount').value=h;document.getElementById('coCount').value=co;document.getElementById('multiCount').value=m;document.getElementById('callPointCount').value=cp;document.getElementById('sounderCount').value=snd;document.getElementById('sounderDetCount').value=sd;document.getElementById('totalDevCount').value=rows.length;}
-function getDevices(){return Array.from(document.querySelectorAll('#deviceBody tr')).map(r=>{const c=r.querySelectorAll('td');return{type:c[0]?.querySelector('input')?.value||'',make:c[1]?.querySelector('input')?.value||'',model:c[2]?.querySelector('input')?.value||'',location:c[3]?.querySelector('input')?.value||''};});}
-function openFD(inp,items){closeFD();const d=document.getElementById('fixedDrop');d.innerHTML=items.map(i=>`<div>${i}</div>`).join('');d.querySelectorAll('div').forEach(el=>{el.addEventListener('mousedown',e=>{e.preventDefault();inp.value=el.textContent;d.classList.remove('show');if(inp.closest('#deviceBody'))updateDevCounts();});});const r=inp.getBoundingClientRect();d.style.left=r.left+'px';d.style.top=(r.bottom+window.scrollY)+'px';d.style.minWidth=Math.max(r.width,180)+'px';d.classList.add('show');}
+function loadGH(){loadGHImg(DEFAULT_IMAGES.logo,'logo');loadGHImg(DEFAULT_IMAGES.contractorSig,'contractor');loadGHImg(DEFAULT_IMAGES.sig,'inspector');}
+function loadGHImg(url,key){var img=new Image();img.crossOrigin='anonymous';img.onload=function(){var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);try{var d=c.toDataURL('image/png');images[key]=d;applyGH(key,d);}catch(e){}};img.onerror=function(){};img.src=url+'?t='+Date.now();}
+function applyGH(key,src){if(key==='logo'){var a=document.getElementById('logoArea');a.innerHTML='<img src="'+src+'" class="logo-preview"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById(\'logoFile\').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg(\'logo\');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>';a.classList.add('has-image','auto-loaded');a.onclick=null;document.getElementById('logoBadge').style.display='inline-flex';document.getElementById('navLogo').innerHTML='<img src="'+src+'" style="max-width:100%;max-height:100%;object-fit:contain">';}else if(key==='inspector'){var a=document.getElementById('inspectorSigArea');a.innerHTML='<img src="'+src+'" class="sig-preview-sm"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById(\'inspectorSigFile\').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg(\'inspector\');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>';a.classList.add('has-image','auto-loaded');a.onclick=null;document.getElementById('inspSigBadge').style.display='inline-flex';}else if(key==='contractor'){var a=document.getElementById('contractorSigArea');a.innerHTML='<img src="'+src+'" class="sig-preview-sm"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById(\'contractorSigFile\').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg(\'contractor\');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>';a.classList.add('has-image','auto-loaded');a.onclick=null;document.getElementById('ctSigBadge').style.display='inline-flex';}}
+
+function addDevRow(){var t=document.getElementById('deviceBody');var tr=document.createElement('tr');tr.innerHTML='<td><div class="td-combo"><input type="text" onfocus="openFD(this,deviceTypes)" onblur="setTimeout(closeFD,200)" onchange="updateDevCounts()"><button class="td-combo-btn" type="button" onmousedown="event.preventDefault();openFD(this.previousElementSibling,deviceTypes)">▼</button></div></td><td><div class="td-combo"><input type="text" onfocus="openFD(this,deviceMakes)" onblur="setTimeout(closeFD,200)"><button class="td-combo-btn" type="button" onmousedown="event.preventDefault();openFD(this.previousElementSibling,deviceMakes)">▼</button></div></td><td><input type="text"></td><td><input type="text"></td><td><button class="btn-remove-row" onclick="this.closest(\'tr\').remove();updateDevCounts()"><i class="fas fa-times"></i></button></td>';t.appendChild(tr);updateDevCounts();}
+function updateDevCounts(){var rows=document.querySelectorAll('#deviceBody tr');var s=0,h=0,co=0,m=0,cp=0,snd=0,sd=0;rows.forEach(function(r){var t=(r.querySelector('td:first-child input')?r.querySelector('td:first-child input').value:'').toLowerCase();if(t.includes('smoke'))s++;else if(t.includes('heat'))h++;else if(t.includes('co')||t.includes('carbon'))co++;else if(t.includes('multi'))m++;else if(t.includes('call'))cp++;else if(t.includes('sounder det'))sd++;else if(t.includes('sounder'))snd++;});document.getElementById('smokeCount').value=s;document.getElementById('heatCount').value=h;document.getElementById('coCount').value=co;document.getElementById('multiCount').value=m;document.getElementById('callPointCount').value=cp;document.getElementById('sounderCount').value=snd;document.getElementById('sounderDetCount').value=sd;document.getElementById('totalDevCount').value=rows.length;}
+function getDevices(){return Array.from(document.querySelectorAll('#deviceBody tr')).map(function(r){var c=r.querySelectorAll('td');return{type:c[0]&&c[0].querySelector('input')?c[0].querySelector('input').value:'',make:c[1]&&c[1].querySelector('input')?c[1].querySelector('input').value:'',model:c[2]&&c[2].querySelector('input')?c[2].querySelector('input').value:'',location:c[3]&&c[3].querySelector('input')?c[3].querySelector('input').value:''};});}
+function openFD(inp,items){closeFD();var d=document.getElementById('fixedDrop');d.innerHTML=items.map(function(i){return'<div>'+i+'</div>';}).join('');d.querySelectorAll('div').forEach(function(el){el.addEventListener('mousedown',function(e){e.preventDefault();inp.value=el.textContent;d.classList.remove('show');if(inp.closest('#deviceBody'))updateDevCounts();});});var r=inp.getBoundingClientRect();d.style.left=r.left+'px';d.style.top=(r.bottom+window.scrollY)+'px';d.style.minWidth=Math.max(r.width,180)+'px';d.classList.add('show');}
 function closeFD(){document.getElementById('fixedDrop').classList.remove('show');}
-document.addEventListener('click',e=>{if(!e.target.closest('.td-combo')&&!e.target.closest('.fixed-dropdown'))closeFD();});
+document.addEventListener('click',function(e){if(!e.target.closest('.td-combo')&&!e.target.closest('.fixed-dropdown'))closeFD();});
 
-// ============================================================
-// OBSERVATIONS
-// ============================================================
-function addObs(){obsCounter++;const n=obsCounter;const d=document.createElement('div');d.className='obs-card';d.id='obs-'+n;d.innerHTML=`<div class="obs-card-header"><div class="obs-card-title"><span class="num-badge">${n}</span> Observation ${n}</div><button class="btn-remove-obs" onclick="document.getElementById('obs-${n}').remove()"><i class="fas fa-trash"></i> Remove</button></div><div class="form-grid"><div class="form-group"><label>Area</label><input type="text" id="obs-area-${n}"></div><div class="form-group"><label>Category</label><select id="obs-cat-${n}"><option value="">— Select —</option><option value="C1">C1 — Danger</option><option value="C2">C2 — Potentially Dangerous</option><option value="C3">C3 — Improvement</option><option value="FI">FI — Further Investigation</option></select></div><div class="form-group full-width"><label>Detail</label><textarea id="obs-detail-${n}" rows="2"></textarea></div><div class="form-group full-width"><label>Action</label><textarea id="obs-action-${n}" rows="2"></textarea></div></div>`;document.getElementById('obsContainer').appendChild(d);}
-function getObs(){return Array.from(document.querySelectorAll('.obs-card')).map(c=>{const n=c.id.split('-')[1];return{area:(document.getElementById('obs-area-'+n)?.value||'').trim(),cat:(document.getElementById('obs-cat-'+n)?.value||'').trim(),detail:(document.getElementById('obs-detail-'+n)?.value||'').trim(),action:(document.getElementById('obs-action-'+n)?.value||'').trim()};}).filter(o=>o.detail||o.area);}
+function addObs(){obsCounter++;var n=obsCounter;var d=document.createElement('div');d.className='obs-card';d.id='obs-'+n;d.innerHTML='<div class="obs-card-header"><div class="obs-card-title"><span class="num-badge">'+n+'</span> Observation '+n+'</div><button class="btn-remove-obs" onclick="document.getElementById(\'obs-'+n+'\').remove()"><i class="fas fa-trash"></i> Remove</button></div><div class="form-grid"><div class="form-group"><label>Area</label><input type="text" id="obs-area-'+n+'"></div><div class="form-group"><label>Category</label><select id="obs-cat-'+n+'"><option value="">— Select —</option><option value="C1">C1 — Danger</option><option value="C2">C2 — Potentially Dangerous</option><option value="C3">C3 — Improvement</option><option value="FI">FI — Further Investigation</option></select></div><div class="form-group full-width"><label>Detail</label><textarea id="obs-detail-'+n+'" rows="2"></textarea></div><div class="form-group full-width"><label>Action</label><textarea id="obs-action-'+n+'" rows="2"></textarea></div></div>';document.getElementById('obsContainer').appendChild(d);}
+function getObs(){return Array.from(document.querySelectorAll('.obs-card')).map(function(c){var n=c.id.split('-')[1];return{area:(document.getElementById('obs-area-'+n)?document.getElementById('obs-area-'+n).value:'').trim(),cat:(document.getElementById('obs-cat-'+n)?document.getElementById('obs-cat-'+n).value:'').trim(),detail:(document.getElementById('obs-detail-'+n)?document.getElementById('obs-detail-'+n).value:'').trim(),action:(document.getElementById('obs-action-'+n)?document.getElementById('obs-action-'+n).value:'').trim()};}).filter(function(o){return o.detail||o.area;});}
 
-// ============================================================
-// IMAGES
-// ============================================================
-function uploadImg(e,key){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{images[key]=ev.target.result;if(key==='inspector'){const a=document.getElementById('inspectorSigArea');a.innerHTML=`<img src="${ev.target.result}" class="sig-preview-sm"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById('inspectorSigFile').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg('inspector');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>`;a.classList.add('has-image');a.classList.remove('auto-loaded');a.onclick=null;document.getElementById('inspSigBadge').style.display='none';}else if(key==='contractor'){const a=document.getElementById('contractorSigArea');a.innerHTML=`<img src="${ev.target.result}" class="sig-preview-sm"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById('contractorSigFile').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg('contractor');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>`;a.classList.add('has-image');a.classList.remove('auto-loaded');a.onclick=null;document.getElementById('ctSigBadge').style.display='none';}else if(key==='logo'){const a=document.getElementById('logoArea');a.innerHTML=`<img src="${ev.target.result}" class="logo-preview"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById('logoFile').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg('logo');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>`;a.classList.add('has-image');a.classList.remove('auto-loaded');a.onclick=null;document.getElementById('logoBadge').style.display='none';document.getElementById('navLogo').innerHTML=`<img src="${ev.target.result}" style="max-width:100%;max-height:100%;object-fit:contain">`;}};r.readAsDataURL(f);}
-function removeImg(key){images[key]=null;if(key==='inspector'){const a=document.getElementById('inspectorSigArea');a.innerHTML='<i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p>';a.classList.remove('has-image','auto-loaded');a.onclick=()=>document.getElementById('inspectorSigFile').click();document.getElementById('inspSigBadge').style.display='none';}else if(key==='contractor'){const a=document.getElementById('contractorSigArea');a.innerHTML='<i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p>';a.classList.remove('has-image','auto-loaded');a.onclick=()=>document.getElementById('contractorSigFile').click();document.getElementById('ctSigBadge').style.display='none';}else if(key==='logo'){const a=document.getElementById('logoArea');a.innerHTML='<i class="fas fa-cloud-upload-alt"></i><p>Upload logo</p>';a.classList.remove('has-image','auto-loaded');a.onclick=()=>document.getElementById('logoFile').click();document.getElementById('logoBadge').style.display='none';document.getElementById('navLogo').innerHTML='<span style="font-size:7px;font-weight:700;color:#1a1a2e;text-align:center;line-height:1.2">GROUP<br>TECH</span>';}}
+function uploadImg(e,key){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){images[key]=ev.target.result;if(key==='inspector'){var a=document.getElementById('inspectorSigArea');a.innerHTML='<img src="'+ev.target.result+'" class="sig-preview-sm"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById(\'inspectorSigFile\').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg(\'inspector\');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>';a.classList.add('has-image');a.classList.remove('auto-loaded');a.onclick=null;document.getElementById('inspSigBadge').style.display='none';}else if(key==='contractor'){var a=document.getElementById('contractorSigArea');a.innerHTML='<img src="'+ev.target.result+'" class="sig-preview-sm"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById(\'contractorSigFile\').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg(\'contractor\');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>';a.classList.add('has-image');a.classList.remove('auto-loaded');a.onclick=null;document.getElementById('ctSigBadge').style.display='none';}else if(key==='logo'){var a=document.getElementById('logoArea');a.innerHTML='<img src="'+ev.target.result+'" class="logo-preview"><div class="sig-actions"><button class="btn-sig btn-sig-change" onclick="document.getElementById(\'logoFile\').click();event.stopPropagation()"><i class="fas fa-sync"></i> Change</button><button class="btn-sig btn-sig-remove" onclick="removeImg(\'logo\');event.stopPropagation()"><i class="fas fa-trash"></i></button></div>';a.classList.add('has-image');a.classList.remove('auto-loaded');a.onclick=null;document.getElementById('logoBadge').style.display='none';document.getElementById('navLogo').innerHTML='<img src="'+ev.target.result+'" style="max-width:100%;max-height:100%;object-fit:contain">';}};r.readAsDataURL(f);}
+function removeImg(key){images[key]=null;if(key==='inspector'){var a=document.getElementById('inspectorSigArea');a.innerHTML='<i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p>';a.classList.remove('has-image','auto-loaded');a.onclick=function(){document.getElementById('inspectorSigFile').click();};document.getElementById('inspSigBadge').style.display='none';}else if(key==='contractor'){var a=document.getElementById('contractorSigArea');a.innerHTML='<i class="fas fa-cloud-upload-alt"></i><p>Upload signature</p>';a.classList.remove('has-image','auto-loaded');a.onclick=function(){document.getElementById('contractorSigFile').click();};document.getElementById('ctSigBadge').style.display='none';}else if(key==='logo'){var a=document.getElementById('logoArea');a.innerHTML='<i class="fas fa-cloud-upload-alt"></i><p>Upload logo</p>';a.classList.remove('has-image','auto-loaded');a.onclick=function(){document.getElementById('logoFile').click();};document.getElementById('logoBadge').style.display='none';document.getElementById('navLogo').innerHTML='<span style="font-size:7px;font-weight:700;color:#1a1a2e;text-align:center;line-height:1.2">GROUP<br>TECH</span>';}}
 
-// ============================================================
-// NAVIGATION
-// ============================================================
-function goToSection(i){document.querySelectorAll('.form-section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));document.getElementById('sec-'+i).classList.add('active');document.querySelector('[data-index="'+i+'"]').classList.add('active');currentSection=i;window.scrollTo({top:0,behavior:'smooth'});}
+function goToSection(i){document.querySelectorAll('.form-section').forEach(function(s){s.classList.remove('active');});document.querySelectorAll('.sidebar-item').forEach(function(s){s.classList.remove('active');});document.getElementById('sec-'+i).classList.add('active');document.querySelector('[data-index="'+i+'"]').classList.add('active');currentSection=i;window.scrollTo({top:0,behavior:'smooth'});}
 function goNext(){if(currentSection<totalSections-1){document.querySelector('[data-index="'+currentSection+'"]').classList.add('completed');goToSection(currentSection+1);}}
 function goPrev(){if(currentSection>0)goToSection(currentSection-1);}
-document.querySelectorAll('.sidebar-item').forEach(it=>{it.addEventListener('click',()=>goToSection(parseInt(it.dataset.index)));});
+document.querySelectorAll('.sidebar-item').forEach(function(it){it.addEventListener('click',function(){goToSection(parseInt(it.dataset.index));});});
 
-// ============================================================
-// SERIALIZE / DESERIALIZE
-// ============================================================
-function serialize(){const d={version:1,type:'FAC',name:gv('projectName')||'Untitled FAC',timestamp:new Date().toISOString(),fields:{},images:{},devices:getDevices(),observations:getObs(),usages:getChecked('usage'),certModeManual};FIELDS.forEach(id=>{const el=document.getElementById(id);if(el)d.fields[id]=el.value;});d.images={inspector:images.inspector,contractor:images.contractor,logo:images.logo};return d;}
-function deserialize(d){if(!d||!d.fields)return;Object.keys(d.fields).forEach(id=>{const el=document.getElementById(id);if(el)el.value=d.fields[id]||'';});if(d.certModeManual){certModeManual=true;const el=document.getElementById('certNumber');el.readOnly=false;el.classList.add('manual-cert');document.getElementById('certNumberMode').value='manual';document.getElementById('certNumInfo').innerHTML='<i class="fas fa-edit"></i> Manual';document.getElementById('certNumInfo').className='cert-num-info manual-info';}if(d.images){if(d.images.inspector){images.inspector=d.images.inspector;applyGH('inspector',d.images.inspector);}if(d.images.contractor){images.contractor=d.images.contractor;applyGH('contractor',d.images.contractor);}if(d.images.logo){images.logo=d.images.logo;applyGH('logo',d.images.logo);}}document.querySelectorAll('[data-group="usage"]').forEach(cb=>{cb.checked=d.usages&&d.usages.includes(cb.value);cb.closest('.check-item')?.classList.toggle('checked',cb.checked);});document.getElementById('deviceBody').innerHTML='';if(d.devices)d.devices.forEach(dv=>{addDevRow();const rows=document.querySelectorAll('#deviceBody tr');const r=rows[rows.length-1];const c=r.querySelectorAll('td');if(c[0]?.querySelector('input'))c[0].querySelector('input').value=dv.type;if(c[1]?.querySelector('input'))c[1].querySelector('input').value=dv.make;if(c[2]?.querySelector('input'))c[2].querySelector('input').value=dv.model;if(c[3]?.querySelector('input'))c[3].querySelector('input').value=dv.location;});updateDevCounts();document.getElementById('obsContainer').innerHTML='';obsCounter=0;if(d.observations)d.observations.forEach(o=>{addObs();const n=obsCounter;if(document.getElementById('obs-area-'+n))document.getElementById('obs-area-'+n).value=o.area;if(document.getElementById('obs-cat-'+n))document.getElementById('obs-cat-'+n).value=o.cat;if(document.getElementById('obs-detail-'+n))document.getElementById('obs-detail-'+n).value=o.detail;if(document.getElementById('obs-action-'+n))document.getElementById('obs-action-'+n).value=o.action;});if(d.name)document.getElementById('projectName').value=d.name;goToSection(0);document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('completed'));}
+function serialize(){var d={version:1,type:'FAC',name:gv('projectName')||'Untitled FAC',timestamp:new Date().toISOString(),fields:{},images:{},devices:getDevices(),observations:getObs(),usages:getChecked('usage'),certModeManual:certModeManual};FIELDS.forEach(function(id){var el=document.getElementById(id);if(el)d.fields[id]=el.value;});d.images={inspector:images.inspector,contractor:images.contractor,logo:images.logo};return d;}
+function deserialize(d){if(!d||!d.fields)return;Object.keys(d.fields).forEach(function(id){var el=document.getElementById(id);if(el)el.value=d.fields[id]||'';});if(d.certModeManual){certModeManual=true;var el=document.getElementById('certNumber');el.readOnly=false;el.classList.add('manual-cert');document.getElementById('certNumberMode').value='manual';document.getElementById('certNumInfo').innerHTML='<i class="fas fa-edit"></i> Manual';document.getElementById('certNumInfo').className='cert-num-info manual-info';}if(d.images){if(d.images.inspector){images.inspector=d.images.inspector;applyGH('inspector',d.images.inspector);}if(d.images.contractor){images.contractor=d.images.contractor;applyGH('contractor',d.images.contractor);}if(d.images.logo){images.logo=d.images.logo;applyGH('logo',d.images.logo);}}document.querySelectorAll('[data-group="usage"]').forEach(function(cb){cb.checked=d.usages&&d.usages.includes(cb.value);if(cb.closest('.check-item'))cb.closest('.check-item').classList.toggle('checked',cb.checked);});document.getElementById('deviceBody').innerHTML='';if(d.devices)d.devices.forEach(function(dv){addDevRow();var rows=document.querySelectorAll('#deviceBody tr');var r=rows[rows.length-1];var c=r.querySelectorAll('td');if(c[0]&&c[0].querySelector('input'))c[0].querySelector('input').value=dv.type;if(c[1]&&c[1].querySelector('input'))c[1].querySelector('input').value=dv.make;if(c[2]&&c[2].querySelector('input'))c[2].querySelector('input').value=dv.model;if(c[3]&&c[3].querySelector('input'))c[3].querySelector('input').value=dv.location;});updateDevCounts();document.getElementById('obsContainer').innerHTML='';obsCounter=0;if(d.observations)d.observations.forEach(function(o){addObs();var n=obsCounter;if(document.getElementById('obs-area-'+n))document.getElementById('obs-area-'+n).value=o.area;if(document.getElementById('obs-cat-'+n))document.getElementById('obs-cat-'+n).value=o.cat;if(document.getElementById('obs-detail-'+n))document.getElementById('obs-detail-'+n).value=o.detail;if(document.getElementById('obs-action-'+n))document.getElementById('obs-action-'+n).value=o.action;});if(d.name)document.getElementById('projectName').value=d.name;goToSection(0);document.querySelectorAll('.sidebar-item').forEach(function(s){s.classList.remove('completed');});}
 
-// ============================================================
-// EXPORT / IMPORT
-// ============================================================
-function exportProject(fmt){const d=serialize();const json=JSON.stringify(d,null,2);const name=(d.name||'Untitled').replace(/[^a-zA-Z0-9_-]/g,'_');if(fmt==='json')dlFile(json,name+'.json','application/json');else dlFile(btoa(unescape(encodeURIComponent(json))),name+'.facproj','application/octet-stream');showToast(`Exported .${fmt}`,'success');}
-function dlFile(c,f,m){const b=new Blob([c],{type:m});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=f;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);}
-function importProject(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{let json;if(f.name.endsWith('.facproj'))json=decodeURIComponent(escape(atob(ev.target.result)));else json=ev.target.result;const d=JSON.parse(json);if(!d.fields)throw new Error('Invalid');deserialize(d);closePM();showToast(`Loaded: "${d.name||'Untitled'}"`,'success');}catch(err){showToast('Invalid file','error');}};r.readAsText(f);e.target.value='';}
-const dz=document.getElementById('pmDropzone');
-['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('dragover')}));
-['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('dragover')}));
-dz.addEventListener('drop',e=>{const files=e.dataTransfer.files;if(files.length){const f=files[0];if(f.name.endsWith('.facproj')||f.name.endsWith('.json')){const dt=new DataTransfer();dt.items.add(f);document.getElementById('pmFileInput').files=dt.files;importProject({target:{files:dt.files,value:'x'}});}else showToast('Only .facproj or .json','error');}});
+function exportProject(fmt){var d=serialize();var json=JSON.stringify(d,null,2);var name=(d.name||'Untitled').replace(/[^a-zA-Z0-9_-]/g,'_');if(fmt==='json')dlFile(json,name+'.json','application/json');else dlFile(btoa(unescape(encodeURIComponent(json))),name+'.facproj','application/octet-stream');showToast('Exported .'+fmt,'success');}
+function dlFile(c,f,m){var b=new Blob([c],{type:m});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=f;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);}
+function importProject(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var json;if(f.name.endsWith('.facproj'))json=decodeURIComponent(escape(atob(ev.target.result)));else json=ev.target.result;var d=JSON.parse(json);if(!d.fields)throw new Error('Invalid');deserialize(d);closePM();showToast('Loaded','success');}catch(err){showToast('Invalid file','error');}};r.readAsText(f);e.target.value='';}
 
-// ============================================================
-// QUICK SAVE — 20 SLOTS
-// ============================================================
-const qsK=i=>'fac_qs_'+i;const asK='fac_autosave';
-function quickSave(){const d=serialize();for(let i=0;i<MAX_QS;i++){if(!localStorage.getItem(qsK(i))){localStorage.setItem(qsK(i),JSON.stringify(d));renderQS();showToast(`Saved slot ${i+1}`,'success');return;}}let oi=0,ot=Infinity;for(let i=0;i<MAX_QS;i++){try{const x=JSON.parse(localStorage.getItem(qsK(i)));const t=new Date(x.timestamp).getTime();if(t<ot){ot=t;oi=i;}}catch(e){}}localStorage.setItem(qsK(oi),JSON.stringify(d));renderQS();showToast(`Overwrote slot ${oi+1}`,'info');}
-function qsTo(i){localStorage.setItem(qsK(i),JSON.stringify(serialize()));renderQS();showToast(`Saved slot ${i+1}`,'success');}
-function loadQS(i){try{deserialize(JSON.parse(localStorage.getItem(qsK(i))));closePM();showToast(`Loaded slot ${i+1}`,'success');}catch(e){showToast('Error','error');}}
-function delQS(i){if(!confirm(`Delete slot ${i+1}?`))return;localStorage.removeItem(qsK(i));renderQS();showToast(`Cleared`,'info');}
-function expQS(i){try{const d=JSON.parse(localStorage.getItem(qsK(i)));dlFile(JSON.stringify(d,null,2),`${(d.name||'Untitled').replace(/[^a-zA-Z0-9_-]/g,'_')}_slot${i+1}.json`,'application/json');showToast(`Exported`,'success');}catch(e){}}
-function renderQS(){const g=document.getElementById('qsGrid');g.innerHTML='';let cnt=0;for(let i=0;i<MAX_QS;i++){const raw=localStorage.getItem(qsK(i));if(raw){try{const d=JSON.parse(raw);cnt++;g.innerHTML+=`<div class="qs-slot filled"><span class="qs-slot-num">${i+1}</span><div class="qs-slot-title"><i class="fas fa-fire-alt"></i> ${d.name||'Untitled'}</div><div class="qs-slot-meta"><i class="fas fa-user"></i> ${d.fields?.clientName||'No client'} &nbsp;<i class="fas fa-clock"></i> ${d.timestamp?new Date(d.timestamp).toLocaleString():'?'}</div><div class="qs-slot-actions"><button class="qs-btn qs-btn-load" onclick="loadQS(${i})"><i class="fas fa-folder-open"></i> Load</button><button class="qs-btn qs-btn-export" onclick="expQS(${i})"><i class="fas fa-download"></i></button><button class="qs-btn qs-btn-del" onclick="delQS(${i})"><i class="fas fa-trash"></i></button></div></div>`;}catch(e){localStorage.removeItem(qsK(i));g.innerHTML+=emptySlot(i);}}else{g.innerHTML+=emptySlot(i);}}document.getElementById('qsBadge').textContent=cnt;}
-function emptySlot(i){return`<div class="qs-slot empty" onclick="qsTo(${i})"><span class="qs-slot-num">${i+1}</span><i class="fas fa-plus-circle"></i><span>Empty — Click to Save</span></div>`;}
-
-// AUTO-SAVE
-function doAutoSave(){const d=serialize();d.name=(d.name||'Untitled')+' (Auto)';localStorage.setItem(asK,JSON.stringify(d));renderAS();const ind=document.getElementById('autosaveInd');ind.classList.add('show');setTimeout(()=>ind.classList.remove('show'),2000);}
-function renderAS(){const area=document.getElementById('autoSaveArea');const raw=localStorage.getItem(asK);if(raw){try{const d=JSON.parse(raw);area.innerHTML=`<div class="autosave-card"><div class="auto-icon"><i class="fas fa-clock"></i></div><div class="auto-info"><h5>${d.name||'Auto-Save'}</h5><p>${d.fields?.clientName?d.fields.clientName+' · ':''}${d.timestamp?new Date(d.timestamp).toLocaleString():'Unknown'}</p></div><div class="auto-actions"><button class="qs-btn qs-btn-load" onclick="loadAS()"><i class="fas fa-undo"></i> Restore</button><button class="qs-btn qs-btn-del" onclick="clearAS()"><i class="fas fa-trash"></i> Clear</button></div></div>`;}catch(e){area.innerHTML='<div class="no-autosave"><i class="fas fa-clock"></i>No auto-save</div>';}}else{area.innerHTML='<div class="no-autosave"><i class="fas fa-clock"></i>No auto-save available</div>';}}
+var qsK=function(i){return'fac_qs_'+i;};var asK='fac_autosave';
+function quickSave(){var d=serialize();for(var i=0;i<MAX_QS;i++){if(!localStorage.getItem(qsK(i))){localStorage.setItem(qsK(i),JSON.stringify(d));renderQS();showToast('Saved slot '+(i+1),'success');return;}}var oi=0,ot=Infinity;for(var i=0;i<MAX_QS;i++){try{var x=JSON.parse(localStorage.getItem(qsK(i)));var t=new Date(x.timestamp).getTime();if(t<ot){ot=t;oi=i;}}catch(e){}}localStorage.setItem(qsK(oi),JSON.stringify(d));renderQS();showToast('Overwrote slot '+(oi+1),'info');}
+function qsTo(i){localStorage.setItem(qsK(i),JSON.stringify(serialize()));renderQS();showToast('Saved slot '+(i+1),'success');}
+function loadQS(i){try{deserialize(JSON.parse(localStorage.getItem(qsK(i))));closePM();showToast('Loaded slot '+(i+1),'success');}catch(e){showToast('Error','error');}}
+function delQS(i){if(!confirm('Delete slot '+(i+1)+'?'))return;localStorage.removeItem(qsK(i));renderQS();showToast('Cleared','info');}
+function expQS(i){try{var d=JSON.parse(localStorage.getItem(qsK(i)));dlFile(JSON.stringify(d,null,2),(d.name||'Untitled').replace(/[^a-zA-Z0-9_-]/g,'_')+'_slot'+(i+1)+'.json','application/json');showToast('Exported','success');}catch(e){}}
+function renderQS(){var g=document.getElementById('qsGrid');g.innerHTML='';var cnt=0;for(var i=0;i<MAX_QS;i++){var raw=localStorage.getItem(qsK(i));if(raw){try{var d=JSON.parse(raw);cnt++;g.innerHTML+='<div class="qs-slot filled"><span class="qs-slot-num">'+(i+1)+'</span><div class="qs-slot-title"><i class="fas fa-fire-alt"></i> '+(d.name||'Untitled')+'</div><div class="qs-slot-meta">'+(d.fields&&d.fields.clientName?d.fields.clientName:'No client')+' &nbsp; '+(d.timestamp?new Date(d.timestamp).toLocaleString():'?')+'</div><div class="qs-slot-actions"><button class="qs-btn qs-btn-load" onclick="loadQS('+i+')"><i class="fas fa-folder-open"></i> Load</button><button class="qs-btn qs-btn-export" onclick="expQS('+i+')"><i class="fas fa-download"></i></button><button class="qs-btn qs-btn-del" onclick="delQS('+i+')"><i class="fas fa-trash"></i></button></div></div>';}catch(e){localStorage.removeItem(qsK(i));g.innerHTML+=emptySlot(i);}}else{g.innerHTML+=emptySlot(i);}}document.getElementById('qsBadge').textContent=cnt;}
+function emptySlot(i){return'<div class="qs-slot empty" onclick="qsTo('+i+')"><span class="qs-slot-num">'+(i+1)+'</span><i class="fas fa-plus-circle"></i><span>Empty</span></div>';}
+function doAutoSave(){var d=serialize();d.name=(d.name||'Untitled')+' (Auto)';localStorage.setItem(asK,JSON.stringify(d));renderAS();var ind=document.getElementById('autosaveInd');ind.classList.add('show');setTimeout(function(){ind.classList.remove('show');},2000);}
+function renderAS(){var area=document.getElementById('autoSaveArea');var raw=localStorage.getItem(asK);if(raw){try{var d=JSON.parse(raw);area.innerHTML='<div class="autosave-card"><div class="auto-icon"><i class="fas fa-clock"></i></div><div class="auto-info"><h5>'+(d.name||'Auto-Save')+'</h5><p>'+(d.fields&&d.fields.clientName?d.fields.clientName+' · ':'')+(d.timestamp?new Date(d.timestamp).toLocaleString():'Unknown')+'</p></div><div class="auto-actions"><button class="qs-btn qs-btn-load" onclick="loadAS()"><i class="fas fa-undo"></i> Restore</button><button class="qs-btn qs-btn-del" onclick="clearAS()"><i class="fas fa-trash"></i> Clear</button></div></div>';}catch(e){area.innerHTML='<div class="no-autosave"><i class="fas fa-clock"></i>No auto-save</div>';}}else{area.innerHTML='<div class="no-autosave"><i class="fas fa-clock"></i>No auto-save</div>';}}
 function loadAS(){try{deserialize(JSON.parse(localStorage.getItem(asK)));closePM();showToast('Restored','success');}catch(e){showToast('Error','error');}}
-function clearAS(){if(!confirm('Clear auto-save?'))return;localStorage.removeItem(asK);renderAS();showToast('Cleared','info');}
-function switchTab(idx,el){document.querySelectorAll('.pm-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.pm-panel').forEach(p=>p.classList.remove('active'));el.classList.add('active');document.getElementById('pmPanel'+idx).classList.add('active');}
+function clearAS(){if(!confirm('Clear?'))return;localStorage.removeItem(asK);renderAS();showToast('Cleared','info');}
+function switchTab(idx,el){document.querySelectorAll('.pm-tab').forEach(function(t){t.classList.remove('active');});document.querySelectorAll('.pm-panel').forEach(function(p){p.classList.remove('active');});el.classList.add('active');document.getElementById('pmPanel'+idx).classList.add('active');}
 function openPM(){renderQS();renderAS();document.getElementById('pmOverlay').classList.add('show');}
 function closePM(){document.getElementById('pmOverlay').classList.remove('show');}
-document.getElementById('pmOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('pmOverlay'))closePM();});
 function scheduleAS(){clearTimeout(autosaveTimer);autosaveTimer=setTimeout(doAutoSave,5000);}
 document.addEventListener('input',scheduleAS);document.addEventListener('change',scheduleAS);
-function showToast(msg,type='success'){const t=document.getElementById('toast');t.className='toast '+type;document.getElementById('toastIcon').className='fas '+(type==='success'?'fa-check-circle':type==='error'?'fa-times-circle':'fa-info-circle');document.getElementById('toastMsg').textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}
+function showToast(msg,type){type=type||'success';var t=document.getElementById('toast');t.className='toast '+type;document.getElementById('toastIcon').className='fas '+(type==='success'?'fa-check-circle':type==='error'?'fa-times-circle':'fa-info-circle');document.getElementById('toastMsg').textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3500);}
 
-// ============================================================
-// RESET
-// ============================================================
-function resetForm(){if(!confirm('Reset all form data?'))return;document.querySelectorAll('input:not([readonly]):not([type=file]):not([type=checkbox]),textarea,select').forEach(el=>{if(el.tagName==='SELECT'){el.selectedIndex=0;return;}el.value='';});document.querySelectorAll('input[type=checkbox]').forEach(cb=>{cb.checked=false;cb.closest('.check-item')?.classList.remove('checked');});
-document.getElementById('inspectorName').value='Sajid';document.getElementById('inspectorCompany').value='FRA PRO';document.getElementById('inspectorAddress').value='127 Baron Road, Dagenham, Essex, United Kingdom';document.getElementById('inspectorPostcode').value='RM8 1TX';document.getElementById('contractorPersonName').value='HASSAN ADAM';document.getElementById('tradingTitle').value='Group Tech Solutions UK';document.getElementById('companyAddress').value='Unit 16, Office 2, Midas Business Centre, Wantz Road, Dagenham';document.getElementById('companyPostcode').value='RM10 8PS';document.getElementById('projectName').value='Untitled FAC';
-images={inspector:null,contractor:null,logo:null};removeImg('inspector');removeImg('contractor');removeImg('logo');
-document.getElementById('deviceBody').innerHTML='';document.getElementById('obsContainer').innerHTML='';obsCounter=0;updateDevCounts();
-certModeManual=false;genCertNum();
-document.getElementById('certDate').value=new Date().toISOString().split('T')[0];
-goToSection(0);document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('completed'));
-addDevRow();loadGH();showToast('Form reset','info');}
+function resetForm(){if(!confirm('Reset all form data?'))return;document.querySelectorAll('input:not([readonly]):not([type=file]):not([type=checkbox]),textarea,select').forEach(function(el){if(el.tagName==='SELECT'){el.selectedIndex=0;return;}el.value='';});document.querySelectorAll('input[type=checkbox]').forEach(function(cb){cb.checked=false;if(cb.closest('.check-item'))cb.closest('.check-item').classList.remove('checked');});document.getElementById('inspectorName').value='Sajid';document.getElementById('inspectorCompany').value='FRA PRO';document.getElementById('inspectorAddress').value='127 Baron Road, Dagenham, Essex, United Kingdom';document.getElementById('inspectorPostcode').value='RM8 1TX';document.getElementById('contractorPersonName').value='HASSAN ADAM';document.getElementById('tradingTitle').value='Group Tech Solutions UK';document.getElementById('companyAddress').value='Unit 16, Office 2, Midas Business Centre, Wantz Road, Dagenham';document.getElementById('companyPostcode').value='RM10 8PS';document.getElementById('projectName').value='Untitled FAC';images={inspector:null,contractor:null,logo:null};removeImg('inspector');removeImg('contractor');removeImg('logo');document.getElementById('deviceBody').innerHTML='';document.getElementById('obsContainer').innerHTML='';obsCounter=0;updateDevCounts();certModeManual=false;document.getElementById('certDate').value=new Date().toISOString().split('T')[0];genCertNum();goToSection(0);document.querySelectorAll('.sidebar-item').forEach(function(s){s.classList.remove('completed');});addDevRow();loadGH();showToast('Form reset','info');}
 
-// ============================================================
-// BUILD CERTIFICATE — uses certDate only, NO inspectionDate
-// ============================================================
-function buildCert(){
-    const cn=gv('certNumber'),cd=fmtDate(gv('certDate'));
-    const usages=getChecked('usage');const devices=getDevices();const obs=getObs();
-    const logo=images.logo?`<img src="${images.logo}" style="max-width:240px;max-height:75px;object-fit:contain">`:`<div class="fac-logo-fallback">GROUP TECH<small>SOLUTIONS UK</small></div>`;
-    const iSig=images.inspector?`<img src="${images.inspector}" class="fac-sig-img">`:'<span style="font-size:9px;color:#aaa">No signature</span>';
-    const cSig=images.contractor?`<img src="${images.contractor}" class="fac-sig-img">`:'<span style="font-size:9px;color:#aaa">No signature</span>';
-    const result=gv('overallResult');const isSat=result==='Satisfactory';
+function buildCert(){var cn=gv('certNumber'),cd=fmtDate(gv('certDate'));var usages=getChecked('usage');var devices=getDevices();var obs=getObs();var logo=images.logo?'<img src="'+images.logo+'" style="max-width:240px;max-height:75px;object-fit:contain">':'<div class="fac-logo-fallback">GROUP TECH<small>SOLUTIONS UK</small></div>';var iSig=images.inspector?'<img src="'+images.inspector+'" class="fac-sig-img">':'<span style="font-size:9px;color:#aaa">No signature</span>';var cSig=images.contractor?'<img src="'+images.contractor+'" class="fac-sig-img">':'<span style="font-size:9px;color:#aaa">No signature</span>';var result=gv('overallResult');var isSat=result==='Satisfactory';
+return'<div class="fac-cert" id="facCertEl"><div class="fac-header"><div class="fac-title"><h1>FIRE ALARM CERTIFICATE</h1><h2>BS 5839 — In-Service Inspection &amp; Maintenance</h2></div><div class="fac-logo-block">'+logo+'</div></div><div class="fac-cert-bar"><span><strong>Cert No:</strong> '+cn+'</span><span><strong>Date:</strong> '+cd+'</span><span><strong>Next Due:</strong> '+fmtDate(gv('nextInspDate'))+'</span></div><div class="fac-section-hdr">PROPERTY &amp; CLIENT</div><div class="fac-infobox"><div class="fac-inforow"><span class="lbl">Client:</span><span class="val">'+gv('clientName')+'</span></div><div class="fac-inforow"><span class="lbl">Address:</span><span class="val">'+gv('installAddress')+(gv('postcode')?' '+gv('postcode'):'')+'</span></div><div class="fac-inforow"><span class="lbl">Property Type:</span><span class="val">'+gv('propertyType')+'</span></div>'+(usages.length?'<div class="fac-inforow"><span class="lbl">Usage:</span><span class="val"><div class="fac-usage-tags">'+usages.map(function(u){return'<span class="fac-tag">'+u+'</span>';}).join('')+'</div></span></div>':'')+(gv('uprn')?'<div class="fac-inforow"><span class="lbl">UPRN:</span><span class="val">'+gv('uprn')+'</span></div>':'')+'</div><div class="fac-section-hdr">INSPECTOR &amp; CONTRACTOR</div><div class="fac-infobox split"><div><div class="fac-col-title">Inspector</div><div class="fac-inforow"><span class="lbl">Name:</span><span class="val">'+gv('inspectorName')+'</span></div>'+(gv('inspectorCompany')?'<div class="fac-inforow"><span class="lbl">Company:</span><span class="val">'+gv('inspectorCompany')+'</span></div>':'')+'<div class="fac-inforow"><span class="lbl">Address:</span><span class="val">'+gv('inspectorAddress')+(gv('inspectorPostcode')?' '+gv('inspectorPostcode'):'')+'</span></div>'+(gv('certification')?'<div class="fac-inforow"><span class="lbl">Cert:</span><span class="val">'+gv('certification')+(gv('certificationNumber')?' — '+gv('certificationNumber'):'')+'</span></div>':'')+'<div style="margin-top:8px;padding:5px;border:1px dashed #fcd5d8;border-radius:4px;min-height:42px;text-align:center"><div style="font-size:9px;color:#888;margin-bottom:3px">Signature:</div>'+iSig+'</div></div><div><div class="fac-col-title">Contractor</div><div class="fac-inforow"><span class="lbl">Name:</span><span class="val">'+gv('contractorPersonName')+'</span></div>'+(gv('tradingTitle')?'<div class="fac-inforow"><span class="lbl">Company:</span><span class="val">'+gv('tradingTitle')+'</span></div>':'')+'<div class="fac-inforow"><span class="lbl">Address:</span><span class="val">'+gv('companyAddress')+(gv('companyPostcode')?' '+gv('companyPostcode'):'')+'</span></div>'+(gv('companyReg')?'<div class="fac-inforow"><span class="lbl">Reg:</span><span class="val">'+gv('companyReg')+'</span></div>':'')+(gv('vatNumber')?'<div class="fac-inforow"><span class="lbl">VAT:</span><span class="val">'+gv('vatNumber')+'</span></div>':'')+'<div style="margin-top:8px;padding:5px;border:1px dashed #fcd5d8;border-radius:4px;min-height:42px;text-align:center"><div style="font-size:9px;color:#888;margin-bottom:3px">Signature:</div>'+cSig+'</div></div></div><div class="fac-section-hdr">SYSTEM DETAILS</div><div class="fac-infobox"><div class="fac-inforow"><span class="lbl">Grade/Type:</span><span class="val">'+gv('systemGrade')+'</span></div><div class="fac-inforow"><span class="lbl">Category:</span><span class="val">'+gv('systemCategory')+'</span></div><div class="fac-inforow"><span class="lbl">Installed:</span><span class="val">'+fmtDate(gv('installationDate'))+'</span></div><div class="fac-inforow"><span class="lbl">Last Service:</span><span class="val">'+fmtDate(gv('lastServiceDate'))+'</span></div><div class="fac-inforow"><span class="lbl">Interconnection:</span><span class="val">'+gv('interconnection')+'</span></div><div class="fac-inforow"><span class="lbl">Floors/Zones:</span><span class="val">'+gv('numFloors')+'</span></div></div><div class="fac-section-hdr">DEVICE SUMMARY</div><table class="fac-table"><thead><tr><th>Smoke</th><th>Heat</th><th>CO</th><th>Multi</th><th>Call Pts</th><th>Sounders</th><th>Sndr/Det</th><th>Total</th></tr></thead><tbody><tr><td class="center">'+gv('smokeCount')+'</td><td class="center">'+gv('heatCount')+'</td><td class="center">'+gv('coCount')+'</td><td class="center">'+gv('multiCount')+'</td><td class="center">'+gv('callPointCount')+'</td><td class="center">'+gv('sounderCount')+'</td><td class="center">'+gv('sounderDetCount')+'</td><td class="center" style="font-weight:900;color:#e63946">'+gv('totalDevCount')+'</td></tr></tbody></table>'+(devices.length?'<div class="fac-section-hdr">DEVICE DETAILS</div><table class="fac-table"><thead><tr><th>#</th><th>Type</th><th>Make</th><th>Model</th><th>Location</th></tr></thead><tbody>'+devices.map(function(d,i){return'<tr><td class="center">'+(i+1)+'</td><td>'+d.type+'</td><td>'+d.make+'</td><td>'+d.model+'</td><td>'+d.location+'</td></tr>';}).join('')+'</tbody></table>':'')+'<div class="fac-section-hdr">STATUS &amp; TEST RESULTS</div><table class="fac-table"><thead><tr><th>Item</th><th>Result</th><th>Item</th><th>Result</th></tr></thead><tbody><tr><td>Overall</td><td class="'+(['Good','Satisfactory'].includes(gv('overallCondition'))?'pass-c':'fail-c')+'">'+gv('overallCondition')+'</td><td>Power</td><td>'+gv('powerSupply')+'</td></tr><tr><td>Battery</td><td class="'+(gv('batteryCondition')==='Good'?'pass-c':gv('batteryCondition')==='Low'?'fail-c':'na-c')+'">'+gv('batteryCondition')+'</td><td>Wiring</td><td class="'+(['Good','Satisfactory'].includes(gv('wiringCondition'))?'pass-c':'fail-c')+'">'+gv('wiringCondition')+'</td></tr><tr><td>Alarm</td><td class="'+(gv('alarmTest')==='Pass'?'pass-c':gv('alarmTest')==='Fail'?'fail-c':'na-c')+'">'+gv('alarmTest')+'</td><td>Battery</td><td class="'+(gv('batteryTest')==='Pass'?'pass-c':gv('batteryTest')==='Fail'?'fail-c':'na-c')+'">'+gv('batteryTest')+'</td></tr><tr><td>Sensitivity</td><td class="'+(gv('detectorSensitivity')==='Pass'?'pass-c':gv('detectorSensitivity')==='Fail'?'fail-c':'na-c')+'">'+gv('detectorSensitivity')+'</td><td>Call Pts</td><td class="'+(gv('manualCallPoints')==='Pass'?'pass-c':gv('manualCallPoints')==='Fail'?'fail-c':'na-c')+'">'+gv('manualCallPoints')+'</td></tr><tr><td>Interconnect</td><td class="'+(gv('interconnectionTest')==='Pass'?'pass-c':gv('interconnectionTest')==='Fail'?'fail-c':'na-c')+'">'+gv('interconnectionTest')+'</td><td>Sounder</td><td class="'+(gv('sounderTest')==='Pass'?'pass-c':gv('sounderTest')==='Fail'?'fail-c':'na-c')+'">'+gv('sounderTest')+'</td></tr></tbody></table><div class="fac-section-hdr">MAINTENANCE</div><table class="fac-table"><thead><tr><th>Action</th><th>Result</th><th>Action</th><th>Result</th></tr></thead><tbody><tr><td>Batteries Replaced</td><td class="'+(gv('batteriesReplaced')==='Yes'?'pass-c':'na-c')+'">'+gv('batteriesReplaced')+'</td><td>Detectors Cleaned</td><td class="'+(gv('detectorsCleaned')==='Yes'?'pass-c':'na-c')+'">'+gv('detectorsCleaned')+'</td></tr><tr><td>System Serviced</td><td class="'+(gv('systemServiced')==='Yes'?'pass-c':'na-c')+'">'+gv('systemServiced')+'</td><td>Detectors Replaced</td><td class="'+(gv('detectorsReplaced')==='Yes'?'pass-c':'na-c')+'">'+gv('detectorsReplaced')+'</td></tr></tbody></table><div class="fac-section-hdr">COMPLIANCE &amp; RESULT</div><div class="fac-infobox"><div class="fac-inforow"><span class="lbl">Urgent Action:</span><span class="val '+(gv('urgentAction')==='Yes'?'fail-c':'pass-c')+'">'+gv('urgentAction')+'</span></div><div class="fac-inforow"><span class="lbl">BS 5839 Compliant:</span><span class="val '+(gv('bsCompliant')==='Yes'?'pass-c':gv('bsCompliant')==='No'?'fail-c':'partial-c')+'">'+gv('bsCompliant')+'</span></div><div class="fac-inforow"><span class="lbl">Certificate Issued:</span><span class="val">'+gv('certIssued')+'</span></div></div>'+(result?'<div class="fac-result-box '+(isSat?'':'unsat')+'"><div class="ico"><i class="fas '+(isSat?'fa-check-circle':'fa-times-circle')+'"></i></div><div class="txt">OVERALL RESULT: '+result+'</div></div>':'')+(gv('defectsFound')?'<div style="margin-top:6px;padding:8px;background:#fff5f5;border:1px solid #e63946;font-size:10px;color:#9b0d0d"><strong>Defects:</strong> '+gv('defectsFound')+'</div>':'')+(gv('recommendations')?'<div style="margin-top:6px;padding:8px;background:#fff8e1;border:1px solid #ffc107;font-size:10px;color:#856404"><strong>Recommendations:</strong> '+gv('recommendations')+'</div>':'')+(gv('observations')||obs.length?'<div class="fac-section-hdr">OBSERVATIONS</div>'+(gv('observations')?'<div style="padding:8px;background:#fafafa;border:1px solid #dee2e6;font-size:10px">'+gv('observations')+'</div>':'')+(obs.length?'<table class="fac-table" style="margin-top:6px"><thead><tr><th>#</th><th>Area</th><th>Category</th><th>Detail</th><th>Action</th></tr></thead><tbody>'+obs.map(function(o,i){return'<tr><td class="center">'+(i+1)+'</td><td>'+o.area+'</td><td class="center"><strong>'+o.cat+'</strong></td><td>'+o.detail+'</td><td>'+o.action+'</td></tr>';}).join('')+'</tbody></table>':''):'')+'<div class="fac-declaration">I/we, being the competent person(s) responsible for the fire alarm inspection at the above premises, certify that the works described herein comply with <strong>BS 5839</strong> and the results shown are correct.</div><div class="fac-footer"><div class="fac-footer-left"><strong>'+(gv('tradingTitle')||'Group Tech Solutions UK')+'</strong><br><small>'+(gv('companyAddress')||'')+' '+(gv('companyPostcode')||'')+'</small><br><small>Inspector: '+gv('inspectorName')+(gv('inspectorCompany')?' / '+gv('inspectorCompany'):'')+' | Cert: '+cn+' | Date: '+cd+'</small></div><div class="fac-footer-right">FAC<br>'+cn+'</div></div></div>';}
 
-    return`<div class="fac-cert" id="facCertEl">
-<div class="fac-header"><div class="fac-title"><h1>FIRE ALARM CERTIFICATE</h1><h2>BS 5839 — In-Service Inspection &amp; Maintenance</h2></div><div class="fac-logo-block">${logo}</div></div>
-<div class="fac-cert-bar"><span><strong>Cert No:</strong> ${cn}</span><span><strong>Date:</strong> ${cd}</span><span><strong>Next Due:</strong> ${fmtDate(gv('nextInspDate'))}</span></div>
-
-<div class="fac-section-hdr">PROPERTY &amp; CLIENT</div>
-<div class="fac-infobox">
-<div class="fac-inforow"><span class="lbl">Client:</span><span class="val">${gv('clientName')}</span></div>
-<div class="fac-inforow"><span class="lbl">Address:</span><span class="val">${gv('installAddress')}${gv('postcode')?' '+gv('postcode'):''}</span></div>
-<div class="fac-inforow"><span class="lbl">Property Type:</span><span class="val">${gv('propertyType')}</span></div>
-${usages.length?`<div class="fac-inforow"><span class="lbl">Usage:</span><span class="val"><div class="fac-usage-tags">${usages.map(u=>`<span class="fac-tag">${u}</span>`).join('')}</div></span></div>`:''}
-${gv('uprn')?`<div class="fac-inforow"><span class="lbl">UPRN:</span><span class="val">${gv('uprn')}</span></div>`:''}
-</div>
-
-<div class="fac-section-hdr">INSPECTOR &amp; CONTRACTOR</div>
-<div class="fac-infobox split">
-<div><div class="fac-col-title">Inspector</div>
-<div class="fac-inforow"><span class="lbl">Name:</span><span class="val">${gv('inspectorName')}</span></div>
-${gv('inspectorCompany')?`<div class="fac-inforow"><span class="lbl">Company:</span><span class="val">${gv('inspectorCompany')}</span></div>`:''}
-<div class="fac-inforow"><span class="lbl">Address:</span><span class="val">${gv('inspectorAddress')}${gv('inspectorPostcode')?' '+gv('inspectorPostcode'):''}</span></div>
-${gv('certification')?`<div class="fac-inforow"><span class="lbl">Cert:</span><span class="val">${gv('certification')}${gv('certificationNumber')?' — '+gv('certificationNumber'):''}</span></div>`:''}
-<div style="margin-top:8px;padding:5px;border:1px dashed #fcd5d8;border-radius:4px;min-height:42px;text-align:center"><div style="font-size:9px;color:#888;margin-bottom:3px">Signature:</div>${iSig}</div>
-</div>
-<div><div class="fac-col-title">Contractor</div>
-<div class="fac-inforow"><span class="lbl">Name:</span><span class="val">${gv('contractorPersonName')}</span></div>
-${gv('tradingTitle')?`<div class="fac-inforow"><span class="lbl">Company:</span><span class="val">${gv('tradingTitle')}</span></div>`:''}
-<div class="fac-inforow"><span class="lbl">Address:</span><span class="val">${gv('companyAddress')}${gv('companyPostcode')?' '+gv('companyPostcode'):''}</span></div>
-${gv('companyReg')?`<div class="fac-inforow"><span class="lbl">Reg:</span><span class="val">${gv('companyReg')}</span></div>`:''}
-${gv('vatNumber')?`<div class="fac-inforow"><span class="lbl">VAT:</span><span class="val">${gv('vatNumber')}</span></div>`:''}
-<div style="margin-top:8px;padding:5px;border:1px dashed #fcd5d8;border-radius:4px;min-height:42px;text-align:center"><div style="font-size:9px;color:#888;margin-bottom:3px">Signature:</div>${cSig}</div>
-</div></div>
-
-<div class="fac-section-hdr">SYSTEM DETAILS</div>
-<div class="fac-infobox">
-<div class="fac-inforow"><span class="lbl">Grade/Type:</span><span class="val">${gv('systemGrade')}</span></div>
-<div class="fac-inforow"><span class="lbl">Category:</span><span class="val">${gv('systemCategory')}</span></div>
-<div class="fac-inforow"><span class="lbl">Installed:</span><span class="val">${fmtDate(gv('installationDate'))}</span></div>
-<div class="fac-inforow"><span class="lbl">Last Service:</span><span class="val">${fmtDate(gv('lastServiceDate'))}</span></div>
-<div class="fac-inforow"><span class="lbl">Interconnection:</span><span class="val">${gv('interconnection')}</span></div>
-<div class="fac-inforow"><span class="lbl">Floors/Zones:</span><span class="val">${gv('numFloors')}</span></div>
-</div>
-
-<div class="fac-section-hdr">DEVICE SUMMARY</div>
-<table class="fac-table"><thead><tr><th>Smoke</th><th>Heat</th><th>CO</th><th>Multi</th><th>Call Pts</th><th>Sounders</th><th>Sndr/Det</th><th>Total</th></tr></thead><tbody><tr><td class="center">${gv('smokeCount')}</td><td class="center">${gv('heatCount')}</td><td class="center">${gv('coCount')}</td><td class="center">${gv('multiCount')}</td><td class="center">${gv('callPointCount')}</td><td class="center">${gv('sounderCount')}</td><td class="center">${gv('sounderDetCount')}</td><td class="center" style="font-weight:900;color:#e63946">${gv('totalDevCount')}</td></tr></tbody></table>
-
-${devices.length?`<div class="fac-section-hdr">DEVICE DETAILS</div><table class="fac-table"><thead><tr><th>#</th><th>Type</th><th>Make</th><th>Model</th><th>Location</th></tr></thead><tbody>${devices.map((d,i)=>`<tr><td class="center">${i+1}</td><td>${d.type}</td><td>${d.make}</td><td>${d.model}</td><td>${d.location}</td></tr>`).join('')}</tbody></table>`:''}
-
-<div class="fac-section-hdr">STATUS &amp; TEST RESULTS</div>
-<table class="fac-table"><thead><tr><th>Item</th><th>Result</th><th>Item</th><th>Result</th></tr></thead><tbody>
-<tr><td>Overall</td><td class="${['Good','Satisfactory'].includes(gv('overallCondition'))?'pass-c':'fail-c'}">${gv('overallCondition')}</td><td>Power</td><td>${gv('powerSupply')}</td></tr>
-<tr><td>Battery</td><td class="${gv('batteryCondition')==='Good'?'pass-c':gv('batteryCondition')==='Low'?'fail-c':'na-c'}">${gv('batteryCondition')}</td><td>Wiring</td><td class="${['Good','Satisfactory'].includes(gv('wiringCondition'))?'pass-c':'fail-c'}">${gv('wiringCondition')}</td></tr>
-<tr><td>Alarm</td><td class="${gv('alarmTest')==='Pass'?'pass-c':gv('alarmTest')==='Fail'?'fail-c':'na-c'}">${gv('alarmTest')}</td><td>Battery</td><td class="${gv('batteryTest')==='Pass'?'pass-c':gv('batteryTest')==='Fail'?'fail-c':'na-c'}">${gv('batteryTest')}</td></tr>
-<tr><td>Sensitivity</td><td class="${gv('detectorSensitivity')==='Pass'?'pass-c':gv('detectorSensitivity')==='Fail'?'fail-c':'na-c'}">${gv('detectorSensitivity')}</td><td>Call Pts</td><td class="${gv('manualCallPoints')==='Pass'?'pass-c':gv('manualCallPoints')==='Fail'?'fail-c':'na-c'}">${gv('manualCallPoints')}</td></tr>
-<tr><td>Interconnect</td><td class="${gv('interconnectionTest')==='Pass'?'pass-c':gv('interconnectionTest')==='Fail'?'fail-c':'na-c'}">${gv('interconnectionTest')}</td><td>Sounder</td><td class="${gv('sounderTest')==='Pass'?'pass-c':gv('sounderTest')==='Fail'?'fail-c':'na-c'}">${gv('sounderTest')}</td></tr>
-</tbody></table>
-
-<div class="fac-section-hdr">MAINTENANCE</div>
-<table class="fac-table"><thead><tr><th>Action</th><th>Result</th><th>Action</th><th>Result</th></tr></thead><tbody>
-<tr><td>Batteries Replaced</td><td class="${gv('batteriesReplaced')==='Yes'?'pass-c':'na-c'}">${gv('batteriesReplaced')}</td><td>Detectors Cleaned</td><td class="${gv('detectorsCleaned')==='Yes'?'pass-c':'na-c'}">${gv('detectorsCleaned')}</td></tr>
-<tr><td>System Serviced</td><td class="${gv('systemServiced')==='Yes'?'pass-c':'na-c'}">${gv('systemServiced')}</td><td>Detectors Replaced</td><td class="${gv('detectorsReplaced')==='Yes'?'pass-c':'na-c'}">${gv('detectorsReplaced')}</td></tr>
-</tbody></table>
-
-<div class="fac-section-hdr">COMPLIANCE &amp; RESULT</div>
-<div class="fac-infobox">
-<div class="fac-inforow"><span class="lbl">Urgent Action:</span><span class="val ${gv('urgentAction')==='Yes'?'fail-c':'pass-c'}">${gv('urgentAction')}</span></div>
-<div class="fac-inforow"><span class="lbl">BS 5839 Compliant:</span><span class="val ${gv('bsCompliant')==='Yes'?'pass-c':gv('bsCompliant')==='No'?'fail-c':'partial-c'}">${gv('bsCompliant')}</span></div>
-<div class="fac-inforow"><span class="lbl">Certificate Issued:</span><span class="val">${gv('certIssued')}</span></div>
-</div>
-${result?`<div class="fac-result-box ${isSat?'':'unsat'}"><div class="ico"><i class="fas ${isSat?'fa-check-circle':'fa-times-circle'}"></i></div><div class="txt">OVERALL RESULT: ${result}</div></div>`:''}
-${gv('defectsFound')?`<div style="margin-top:6px;padding:8px;background:#fff5f5;border:1px solid #e63946;font-size:10px;color:#9b0d0d"><strong>Defects:</strong> ${gv('defectsFound')}</div>`:''}
-${gv('recommendations')?`<div style="margin-top:6px;padding:8px;background:#fff8e1;border:1px solid #ffc107;font-size:10px;color:#856404"><strong>Recommendations:</strong> ${gv('recommendations')}</div>`:''}
-
-${gv('observations')||obs.length?`<div class="fac-section-hdr">OBSERVATIONS</div>
-${gv('observations')?`<div style="padding:8px;background:#fafafa;border:1px solid #dee2e6;font-size:10px">${gv('observations')}</div>`:''}
-${obs.length?`<table class="fac-table" style="margin-top:6px"><thead><tr><th>#</th><th>Area</th><th>Category</th><th>Detail</th><th>Action</th></tr></thead><tbody>${obs.map((o,i)=>`<tr><td class="center">${i+1}</td><td>${o.area}</td><td class="center"><strong>${o.cat}</strong></td><td>${o.detail}</td><td>${o.action}</td></tr>`).join('')}</tbody></table>`:''}`:''}
-
-<div class="fac-declaration">I/we, being the competent person(s) responsible for the fire alarm inspection at the above premises, certify that the works described herein comply with <strong>BS 5839</strong> and the results shown are correct.</div>
-<div class="fac-footer">
-<div class="fac-footer-left"><strong>${gv('tradingTitle')||'Group Tech Solutions UK'}</strong><br><small>${gv('companyAddress')||''} ${gv('companyPostcode')||''}</small><br><small>Inspector: ${gv('inspectorName')}${gv('inspectorCompany')?' / '+gv('inspectorCompany'):''} | Cert: ${cn} | Date: ${cd}</small></div>
-<div class="fac-footer-right">FAC<br>${cn}</div>
-</div></div>`;
-}
-
-// PREVIEW
 function showPreview(){document.getElementById('certContent').innerHTML=buildCert();document.getElementById('previewOverlay').classList.add('show');}
 function closePreview(){document.getElementById('previewOverlay').classList.remove('show');}
-document.getElementById('previewOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('previewOverlay'))closePreview();});
 
-// PDF — PROTECTED ONLY
-function genPDF(){document.getElementById('genMsg').textContent='Rendering...';document.getElementById('genOverlay').classList.add('show');document.getElementById('certContent').innerHTML=buildCert();setTimeout(()=>{const el=document.getElementById('facCertEl');if(!el){document.getElementById('genOverlay').classList.remove('show');showToast('Error','error');return;}html2canvas(el,{scale:2.5,useCORS:true,allowTaint:true,backgroundColor:'#fff',logging:false}).then(c=>{const img=c.toDataURL('image/jpeg',.95);const{jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});const pw=210,ph=297,ih=(c.height*pw)/c.width;if(ih<=ph)doc.addImage(img,'JPEG',0,0,pw,ih);else{let y=0;while(y<ih){if(y>0)doc.addPage();doc.addImage(img,'JPEG',0,-y,pw,ih);y+=ph;}}doc.save(getPdfFn());showToast('PDF downloaded','success');}).catch(e=>{console.error(e);showToast('Error','error');}).finally(()=>document.getElementById('genOverlay').classList.remove('show'));},200);}
+function genPDF(){
+    document.getElementById('genMsg').textContent='Rendering...';
+    document.getElementById('genOverlay').classList.add('show');
+    document.getElementById('certContent').innerHTML=buildCert();
+    setTimeout(function(){
+        var el=document.getElementById('facCertEl');
+        if(!el){document.getElementById('genOverlay').classList.remove('show');showToast('Error','error');return;}
+        html2canvas(el,{scale:2.5,useCORS:true,allowTaint:true,backgroundColor:'#fff',logging:false})
+        .then(function(c){
+            var img=c.toDataURL('image/jpeg',.95);
+            var jsPDF=window.jspdf.jsPDF;
+            var doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+            var pw=210,ph=297,ih=(c.height*pw)/c.width;
+            if(ih<=ph){doc.addImage(img,'JPEG',0,0,pw,ih);}
+            else{var y=0;while(y<ih){if(y>0)doc.addPage();doc.addImage(img,'JPEG',0,-y,pw,ih);y+=ph;}}
+            doc.save(getPdfFn());
+            showToast('PDF downloaded','success');
+        })
+        .catch(function(e){console.error(e);showToast('Error','error');})
+        .finally(function(){document.getElementById('genOverlay').classList.remove('show');});
+    },200);
+}
 
-// INIT
-window.addEventListener('load',()=>{
-    genCertNum();
+window.addEventListener('load',function(){
     document.getElementById('certDate').value=new Date().toISOString().split('T')[0];
+    genCertNum();
     addDevRow();
     loadGH();
+    document.getElementById('pmOverlay').addEventListener('click',function(e){if(e.target===document.getElementById('pmOverlay'))closePM();});
+    document.getElementById('previewOverlay').addEventListener('click',function(e){if(e.target===document.getElementById('previewOverlay'))closePreview();});
+    var dz=document.getElementById('pmDropzone');
+    ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('dragover');});});
+    ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('dragover');});});
+    dz.addEventListener('drop',function(e){var files=e.dataTransfer.files;if(files.length){var f=files[0];if(f.name.endsWith('.facproj')||f.name.endsWith('.json')){var dt=new DataTransfer();dt.items.add(f);document.getElementById('pmFileInput').files=dt.files;importProject({target:{files:dt.files,value:'x'}});}else showToast('Only .facproj or .json','error');}});
 });
 </script>
 </body>
